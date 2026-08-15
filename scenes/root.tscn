@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://77rwdj2uavig"]
+
+[node name="Root" type="Node2D" unique_id=1794355634]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1915739251]
