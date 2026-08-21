@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LevelResource" format=3 uid="uid://cgd6mq7pqd1hh"]
+
+[ext_resource type="Script" uid="uid://365t1ehchs48" path="res://scripts/party_res.gd" id="1_ynk8a"]
+[ext_resource type="Resource" uid="uid://77pi6c7iigum" path="res://resources/salamander_party.tres" id="2_ynk8a"]
+[ext_resource type="Resource" uid="uid://c3for5ku4v3fx" path="res://resources/moose_party.tres" id="3_lbifs"]
+[ext_resource type="Script" uid="uid://dtg2whsctlrde" path="res://scripts/level_res.gd" id="4_tsrvo"]
+
+[resource]
+script = ExtResource("4_tsrvo")
+parties = Array[ExtResource("1_ynk8a")]([ExtResource("2_ynk8a"), ExtResource("3_lbifs")])
+metadata/_custom_type_script = "uid://dtg2whsctlrde"

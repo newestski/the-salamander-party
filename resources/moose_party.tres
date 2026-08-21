@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PartyResource" format=3 uid="uid://c3for5ku4v3fx"]
+
+[ext_resource type="Script" uid="uid://365t1ehchs48" path="res://scripts/party_res.gd" id="1_4s8wy"]
+
+[resource]
+script = ExtResource("1_4s8wy")
+name = "Moose"
+color = Color(0.889, 0.62528807, 0.85714954, 1)
+metadata/_custom_type_script = "uid://365t1ehchs48"

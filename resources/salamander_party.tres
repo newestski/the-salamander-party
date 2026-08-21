@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PartyResource" format=3 uid="uid://77pi6c7iigum"]
+
+[ext_resource type="Script" uid="uid://365t1ehchs48" path="res://scripts/party_res.gd" id="1_pv7fn"]
+
+[resource]
+script = ExtResource("1_pv7fn")
+name = "Salmander"
+color = Color(0.49411765, 0.81960785, 0.49411765, 1)
+metadata/_custom_type_script = "uid://365t1ehchs48"
