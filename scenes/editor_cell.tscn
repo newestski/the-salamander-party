@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://du8q42itim0u8"]
+
+[ext_resource type="Script" uid="uid://bkucgkgjs6iex" path="res://scripts/editor_cell.gd" id="1_blrlw"]
+
+[node name="EditorCell" type="Node2D" unique_id=37141812]
+script = ExtResource("1_blrlw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1218872937]

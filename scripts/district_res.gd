@@ -3,7 +3,7 @@ extends Resource
 
 var included_cells: Array[Vector2i]
 var current_majority_party: int
-var legal: bool = false
+var valid: bool = false
 
 var full_adjacency_vectors: Array[Vector2i] = [Vector2i(1,0),Vector2i(1,1),Vector2i(0,1),Vector2i(-1,1),Vector2i(-1,0),Vector2i(-1,-1),Vector2i(0,-1),Vector2i(1,-1)]
 var edge_adjacency_vectors: Array[Vector2i] = [Vector2i(0,-1),Vector2i(1,0),Vector2i(0,1),Vector2i(-1,0)]

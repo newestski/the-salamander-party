@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://du4flvyxhr0nn"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_hmx6k"]
+color = Color(1, 1, 1, 1)
+thickness = 4
+vertical = true
+
+[node name="GoalBar" type="VSeparator" unique_id=1923014241]
+visible = false
+offset_left = 165.0
+offset_right = 169.0
+offset_bottom = 50.0
+theme_override_styles/separator = SubResource("StyleBoxLine_hmx6k")

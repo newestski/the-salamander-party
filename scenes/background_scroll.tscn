@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://gqu7y8uahjcb"]
+
+[ext_resource type="Texture2D" uid="uid://daw6vqi7qwkqk" path="res://assets/background_scroll.png" id="1_k1iwu"]
+
+[node name="BackgroundScroll" type="Parallax2D" unique_id=1233238743]
+z_index = -3
+repeat_size = Vector2(32, 32)
+repeat_times = 100
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1339617626]
+texture = ExtResource("1_k1iwu")

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://qojx3b46ya7w"]
+
+[ext_resource type="Script" uid="uid://bjrlhiw4asd8p" path="res://scripts/win_menu.gd" id="1_ki55t"]
+[ext_resource type="PackedScene" uid="uid://c0r8u3e386raw" path="res://scenes/menu_animations.tscn" id="2_jx1is"]
+
+[node name="WinMenu" type="PanelContainer" unique_id=1957859845]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.5
+offset_top = -34.0
+offset_right = 75.5
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("1_ki55t")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2112921424]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=398394918]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=743199928]
+layout_mode = 2
+text = "SUCCESS!"
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=416337006]
+layout_mode = 2
+text = "Continue"
+
+[node name="MenuAnimations" parent="." unique_id=1647445935 instance=ExtResource("2_jx1is")]

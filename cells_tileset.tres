@@ -1,0 +1,18 @@
+[gd_resource type="TileSet" format=3 uid="uid://tysd2irhvu0m"]
+
+[ext_resource type="Texture2D" uid="uid://q25ngxixuih8" path="res://assets/cell_tilemap.png" id="1_uhvsv"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xknll"]
+texture = ExtResource("1_uhvsv")
+0:0/0 = 0
+0:0/0/custom_data_0 = 1
+1:0/0 = 0
+1:0/0/custom_data_0 = 2
+2:0/0 = 0
+2:0/0/custom_data_0 = 3
+3:0/0 = 0
+
+[resource]
+custom_data_layer_0/name = "population"
+custom_data_layer_0/type = 2
+sources/0 = SubResource("TileSetAtlasSource_xknll")

@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://dlqnj7jrbl8rn"]
+
+[ext_resource type="Script" uid="uid://cw85nhyrjb032" path="res://scripts/level_select.gd" id="1_8ln24"]
+[ext_resource type="PackedScene" uid="uid://bq03ihn4je2so" path="res://scenes/level_select_button.tscn" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://0nut1baiwn7m" path="res://scripts/main_menu.gd" id="1_rtw2f"]
+[ext_resource type="PackedScene" uid="uid://c0r8u3e386raw" path="res://scenes/menu_animations.tscn" id="2_bqqt6"]
+[ext_resource type="PackedScene" uid="uid://gqu7y8uahjcb" path="res://scenes/background_scroll.tscn" id="2_ekxnf"]
+[ext_resource type="Script" uid="uid://rhlctju4768w" path="res://scripts/title_screen.gd" id="3_wu84c"]
+[ext_resource type="Theme" uid="uid://cjssffw5wkmgk" path="res://resources/menu_theme.tres" id="4_oa1go"]
+
+[node name="MainMenu" type="Control" unique_id=1852250794]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_oa1go")
+script = ExtResource("1_rtw2f")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=419989600]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="LevelSelect" type="Control" parent="MarginContainer" unique_id=609780091]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+script = ExtResource("1_8ln24")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/LevelSelect" unique_id=1694491482]
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -250.0
+offset_right = 250.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/LevelSelect/ScrollContainer" unique_id=1901443232]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer" unique_id=1110765619]
+layout_mode = 2
+text = "Introduction"
+
+[node name="HFlowContainer" type="HFlowContainer" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer" unique_id=602684685]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="Button" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/HFlowContainer" unique_id=1093211326 instance=ExtResource("1_l6cm7")]
+layout_mode = 2
+theme = ExtResource("4_oa1go")
+level_path = "res://resources/levels/lvl_1.tres"
+
+[node name="Button1" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/HFlowContainer" unique_id=634668542 instance=ExtResource("1_l6cm7")]
+layout_mode = 2
+text = "2"
+level_path = "res://resources/levels/lvl_2.tres"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer" unique_id=638279665]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer" unique_id=1124519176]
+layout_mode = 2
+text = "Other
+"
+
+[node name="HFlowContainer2" type="HFlowContainer" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer" unique_id=1912827228]
+layout_mode = 2
+
+[node name="Button1" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/HFlowContainer2" unique_id=1963678290 instance=ExtResource("1_l6cm7")]
+layout_mode = 2
+text = "2"
+level_path = "res://resources/levels/lvl_test.tres"
+
+[node name="MenuAnimations" parent="MarginContainer/LevelSelect" unique_id=1647445935 instance=ExtResource("2_bqqt6")]
+
+[node name="TitleScreen" type="Control" parent="MarginContainer" unique_id=1074297993]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+script = ExtResource("3_wu84c")
+
+[node name="Label" type="Label" parent="MarginContainer/TitleScreen" unique_id=877714395]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "The Salamander Party"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/TitleScreen" unique_id=1469553650]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.5
+offset_top = -20.0
+offset_right = 49.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayButton" type="Button" parent="MarginContainer/TitleScreen/VBoxContainer" unique_id=805556967]
+layout_mode = 2
+text = "Level Select"
+
+[node name="QuitButton" type="Button" parent="MarginContainer/TitleScreen/VBoxContainer" unique_id=1131973998]
+layout_mode = 2
+text = "Quit
+"
+
+[node name="MenuAnimations" parent="MarginContainer/TitleScreen" unique_id=1074358161 instance=ExtResource("2_bqqt6")]
+
+[node name="BackgroundScroll" parent="." unique_id=1233238743 instance=ExtResource("2_ekxnf")]
+scale = Vector2(3, 3)

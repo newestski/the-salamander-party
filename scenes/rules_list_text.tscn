@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b7topxu56av5e"]
+
+[node name="RulesListText" type="RichTextLabel" unique_id=1472567278]
+offset_left = -100.0
+offset_top = -23.0
+text = "Rule Text"
+fit_content = true

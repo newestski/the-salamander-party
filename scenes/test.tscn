@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cjmucgejdylwv"]
+
+[ext_resource type="PackedScene" uid="uid://gqu7y8uahjcb" path="res://scenes/background_scroll.tscn" id="1_bxly1"]
+
+[node name="Main" type="Node2D" unique_id=959120869]
+
+[node name="BackgroundScroll" parent="." unique_id=1233238743 instance=ExtResource("1_bxly1")]
+repeat_times = 200
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=940267891]
+zoom = Vector2(3, 3)

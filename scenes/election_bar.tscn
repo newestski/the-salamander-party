@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://hrl3g4788t2v"]
+
+[ext_resource type="Script" uid="uid://bsm0a4a3oyqle" path="res://scripts/election_bar.gd" id="1_qewqa"]
+[ext_resource type="PackedScene" uid="uid://h6jfi3ihocq8" path="res://scenes/election_bar_unit.tscn" id="1_t1xe5"]
+[ext_resource type="Script" uid="uid://365t1ehchs48" path="res://scripts/party_res.gd" id="2_npmqt"]
+[ext_resource type="PackedScene" uid="uid://du4flvyxhr0nn" path="res://scenes/election_bar_goal_bar.tscn" id="4_yx37y"]
+
+[sub_resource type="Resource" id="Resource_hmx6k"]
+script = ExtResource("2_npmqt")
+name = "Salmander"
+color = Color(0.49411765, 0.81960785, 0.49411765, 1)
+metadata/_custom_type_script = "uid://365t1ehchs48"
+
+[sub_resource type="Resource" id="Resource_yx37y"]
+script = ExtResource("2_npmqt")
+name = "Moose"
+color = Color(0.889, 0.62528807, 0.85714954, 1)
+metadata/_custom_type_script = "uid://365t1ehchs48"
+
+[node name="ElectionBar" type="Control" unique_id=1473311547]
+custom_minimum_size = Vector2(500, 50)
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_qewqa")
+parties = Array[ExtResource("2_npmqt")]([SubResource("Resource_hmx6k"), SubResource("Resource_yx37y")])
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=3605301]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Unit" parent="HBoxContainer" unique_id=253257461 instance=ExtResource("1_t1xe5")]
+layout_mode = 2
+
+[node name="Unit2" parent="HBoxContainer" unique_id=318024709 instance=ExtResource("1_t1xe5")]
+layout_mode = 2
+
+[node name="Unit3" parent="HBoxContainer" unique_id=759019683 instance=ExtResource("1_t1xe5")]
+layout_mode = 2
+
+[node name="Unit" parent="." unique_id=1966341525 instance=ExtResource("1_t1xe5")]
+visible = false
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 10.0
+
+[node name="GoalBar" parent="." unique_id=1923014241 instance=ExtResource("4_yx37y")]
+layout_mode = 0

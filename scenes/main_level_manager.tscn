@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://q5d86q1uhc2c"]
+
+[ext_resource type="Script" uid="uid://dfqnevkfmyl7p" path="res://scripts/main_level_manager.gd" id="1_wr634"]
+[ext_resource type="Resource" uid="uid://bhogtp516im34" path="res://resources/levels/lvl_1.tres" id="2_xnul7"]
+[ext_resource type="PackedScene" uid="uid://dquwi3atiktci" path="res://scenes/level_visual_manager.tscn" id="3_12h7c"]
+[ext_resource type="Script" uid="uid://nf5e23ld8trf" path="res://scripts/rule_manager.gd" id="5_bvqt4"]
+[ext_resource type="Script" uid="uid://x1frimovk18s" path="res://scripts/level_data_manager.gd" id="6_6d7dj"]
+[ext_resource type="Script" uid="uid://duluvmdxilfga" path="res://scripts/input_manager.gd" id="7_023cm"]
+[ext_resource type="Theme" uid="uid://cjssffw5wkmgk" path="res://resources/menu_theme.tres" id="7_xnul7"]
+[ext_resource type="PackedScene" uid="uid://hrl3g4788t2v" path="res://scenes/election_bar.tscn" id="8_uoxeb"]
+[ext_resource type="PackedScene" uid="uid://f7r2nfp8qmoj" path="res://scenes/rules_list.tscn" id="9_3cmfn"]
+[ext_resource type="PackedScene" uid="uid://qojx3b46ya7w" path="res://scenes/win_menu.tscn" id="10_hkw3d"]
+[ext_resource type="PackedScene" uid="uid://cgmp8sp4ld5ph" path="res://scenes/pause_menu.tscn" id="10_wr634"]
+
+[node name="MainLevelManager" type="Node" unique_id=245710698]
+script = ExtResource("1_wr634")
+packed_level = ExtResource("2_xnul7")
+metadata/_custom_type_script = "uid://dfqnevkfmyl7p"
+
+[node name="LevelVisualManager" parent="." unique_id=538712072 instance=ExtResource("3_12h7c")]
+unique_name_in_owner = true
+
+[node name="RuleManager" type="Node" parent="." unique_id=740208761]
+unique_name_in_owner = true
+script = ExtResource("5_bvqt4")
+metadata/_custom_type_script = "uid://nf5e23ld8trf"
+
+[node name="LevelDataManager" type="Node" parent="." unique_id=1275935871]
+unique_name_in_owner = true
+script = ExtResource("6_6d7dj")
+metadata/_custom_type_script = "uid://x1frimovk18s"
+
+[node name="InputManager" type="Node" parent="." unique_id=787328837]
+unique_name_in_owner = true
+script = ExtResource("7_023cm")
+metadata/_custom_type_script = "uid://duluvmdxilfga"
+
+[node name="LevelUI" type="CanvasLayer" parent="." unique_id=1611625569]
+process_mode = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="LevelUI" unique_id=1222232857]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_xnul7")
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Control" type="Control" parent="LevelUI/MarginContainer2" unique_id=1942201904]
+layout_mode = 2
+
+[node name="ElectionBar" parent="LevelUI/MarginContainer2/Control" unique_id=1473311547 instance=ExtResource("8_uoxeb")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = -250.0
+offset_top = -50.0
+offset_right = 250.0
+
+[node name="RulesList" parent="LevelUI/MarginContainer2/Control" unique_id=188278818 instance=ExtResource("9_3cmfn")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="WinMenu" parent="LevelUI/MarginContainer2/Control" unique_id=1957859845 instance=ExtResource("10_hkw3d")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="PauseMenu" parent="LevelUI/MarginContainer2/Control" unique_id=1125957063 instance=ExtResource("10_wr634")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = -54.5
+offset_right = 54.5
