@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://nf5e23ld8trf" path="res://scripts/rule_manager.gd" id="5_bvqt4"]
 [ext_resource type="Script" uid="uid://x1frimovk18s" path="res://scripts/level_data_manager.gd" id="6_6d7dj"]
 [ext_resource type="Script" uid="uid://duluvmdxilfga" path="res://scripts/input_manager.gd" id="7_023cm"]
-[ext_resource type="Theme" uid="uid://cjssffw5wkmgk" path="res://resources/menu_theme.tres" id="7_xnul7"]
+[ext_resource type="Theme" uid="uid://cjssffw5wkmgk" path="res://resources/themes/menu_theme.tres" id="7_xnul7"]
 [ext_resource type="PackedScene" uid="uid://hrl3g4788t2v" path="res://scenes/election_bar.tscn" id="8_uoxeb"]
 [ext_resource type="PackedScene" uid="uid://f7r2nfp8qmoj" path="res://scenes/rules_list.tscn" id="9_3cmfn"]
 [ext_resource type="PackedScene" uid="uid://qojx3b46ya7w" path="res://scenes/win_menu.tscn" id="10_hkw3d"]
