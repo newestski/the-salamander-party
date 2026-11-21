@@ -23,6 +23,10 @@ TransistionHandler="*uid://bw1g6v8ydl0nd"
 
 window/size/resizable=false
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
 [file_customization]
 
 folder_colors={
