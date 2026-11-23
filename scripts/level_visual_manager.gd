@@ -22,7 +22,7 @@ func setup():
 	refresh_cells()
 	refresh_districts()
 	create_background_layer()
-	center_camera_on_level()
+	setup_camera()
 
 
 func clear_tilemap_layers():
@@ -135,7 +135,7 @@ func worldspace_to_mapspace(pos: Vector2) -> Vector2i:
 	return base_cell_layer.map_to_local(pos)
 
 
-func center_camera_on_level():
+func setup_camera():
 	var cell_position_total: Vector2 = Vector2(0,0)
 	var x_min: float
 	var x_max: float
@@ -154,7 +154,10 @@ func center_camera_on_level():
 			y_max = cell_position.y
 	var cell_position_average = cell_position_total/level_data_manager.level_map_data.cell_data.size()
 	camera_2d.position = cell_position_average
-	
+	camera_2d.limit_left = int(x_min) - 100
+	camera_2d.limit_top = int(y_min) - 100
+	camera_2d.limit_right = int(x_max) + 100
+	camera_2d.limit_bottom = int(y_max) + 100
 	
 	
 	

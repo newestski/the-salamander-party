@@ -246,7 +246,6 @@ party_vote = 2
 
 [sub_resource type="Resource" id="Resource_jehah"]
 script = ExtResource("3_xiebl")
-target_district_size = 7
 metadata/_custom_type_script = "uid://duvb6eknpjogk"
 
 [resource]

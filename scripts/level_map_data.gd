@@ -14,6 +14,30 @@ func _on_districts_updated():
 	districts_updated.emit()
 
 
+func find_edges():
+	var leftest_coord: int
+	var rightest_coord: int
+	var highest_coord: int
+	var lowest_coord: int
+	for cell in cell_data:
+		var coord: Vector2i = cell.coordinates
+		if coord.x < leftest_coord:
+			leftest_coord = coord.x
+		if coord.x > rightest_coord:
+			rightest_coord = coord.x
+		if coord.y < highest_coord:
+			highest_coord = coord.y
+		if coord.y > lowest_coord:
+			lowest_coord = coord.y
+	var output = {
+		"left": leftest_coord, 
+		"top": highest_coord, 
+		"right": rightest_coord, 
+		"bottom": lowest_coord
+		}
+	return output
+
+
 #returns dictionary of {party index, vote count}
 func get_vote_tally() -> Dictionary[int, int]:
 	var vote_tally: Dictionary[int, int]
