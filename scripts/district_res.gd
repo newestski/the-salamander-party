@@ -1,7 +1,10 @@
 class_name District
 extends Resource
 
-var included_cells: Array[Vector2i]
+#Resource storing a list of vect2i coordinates plus some utilities for manupulating those coordinates.
+#also stores some metadata like validity and current winning party
+
+var included_coordinates: Array[Vector2i]
 var current_majority_party: int
 var valid: bool = false
 
@@ -12,9 +15,9 @@ var edge_adjacency_vectors: Array[Vector2i] = [Vector2i(0,-1),Vector2i(1,0),Vect
 #returns a array of arrays of coordinates, where each array is its own island of contigous cells.
 #essentially gives the district broken into its contigous parts
 func get_contigous_islands() -> Array:
-	if included_cells.is_empty():
+	if included_coordinates.is_empty():
 		return [[]]
-	var unchecked_cells: Array[Vector2i] = included_cells.duplicate()
+	var unchecked_cells: Array[Vector2i] = included_coordinates.duplicate()
 	var checked_cells: Array[Vector2i]
 	var preparing_cells: Array[Vector2i]
 	var active_cells: Array[Vector2i]
@@ -55,7 +58,7 @@ func get_all_adjacent_cells_bitmap(cell: Vector2i) -> int:
 	var adjacent: int = 0b00000000
 	var i: int = 0
 	for vector in full_adjacency_vectors:
-		if included_cells.has(cell+vector):
+		if included_coordinates.has(cell+vector):
 			adjacent += 2**i 
 		i += 1
 	return adjacent
@@ -66,7 +69,7 @@ func get_all_adjacent_cells_bitmap(cell: Vector2i) -> int:
 func get_all_adjacent_cells_coords(cell: Vector2i) -> Array[Vector2i]:
 	var adjacent: Array[Vector2i]
 	for vector in full_adjacency_vectors:
-		if included_cells.has(cell+vector):
+		if included_coordinates.has(cell+vector):
 			adjacent.append(cell+vector)
 	return adjacent
 
@@ -78,7 +81,7 @@ func get_edge_adjacent_cells_bitmap(cell: Vector2i) -> int:
 	var adjacent: int = 0b0000
 	var i: int = 0
 	for vector in edge_adjacency_vectors:
-		if included_cells.has(cell+vector):
+		if included_coordinates.has(cell+vector):
 			adjacent += 2**i 
 		i += 1
 	return adjacent
@@ -89,7 +92,7 @@ func get_edge_adjacent_cells_bitmap(cell: Vector2i) -> int:
 func get_edge_adjacent_cells_coords(cell: Vector2i) -> Array[Vector2i]:
 	var adjacent: Array[Vector2i]
 	for vector in edge_adjacency_vectors:
-		if included_cells.has(cell+vector):
+		if included_coordinates.has(cell+vector):
 			adjacent.append(cell+vector)
 	return adjacent
 

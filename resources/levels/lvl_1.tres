@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dephtpcmm4s0f" path="res://scripts/cell_res.gd" id="1_1obav"]
 [ext_resource type="Script" uid="uid://eurgjacwsirl" path="res://scripts/rule_base.gd" id="2_yadsq"]
-[ext_resource type="Script" uid="uid://duvb6eknpjogk" path="res://scripts/rule_equal_district_size.gd" id="3_sqjgy"]
+[ext_resource type="Script" uid="uid://duvb6eknpjogk" path="res://scripts/rule_target_district_size.gd" id="3_sqjgy"]
 [ext_resource type="Script" uid="uid://365t1ehchs48" path="res://scripts/party_res.gd" id="4_anppr"]
 [ext_resource type="Resource" uid="uid://77pi6c7iigum" path="res://resources/parties/salamander_party.tres" id="5_hwu66"]
 [ext_resource type="Resource" uid="uid://c3for5ku4v3fx" path="res://resources/parties/moose_party.tres" id="6_w4knj"]

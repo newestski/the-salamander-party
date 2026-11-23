@@ -5,8 +5,8 @@ extends Node
 @onready var cell_type_layer: TileMapLayer = $CellTypeLayer
 
 @export var packed_level: PackedLevel
-@export_tool_button("Update Cell Data", "Callable") var update_cell_data_action = update_cell_data
-@export_tool_button("Update Map Data", "Callable") var update_map_data_action = update_map_data
+@export_tool_button("Update Editor Data", "Callable") var update_cell_data_action = update_cell_data
+@export_tool_button("Update Editor Display", "Callable") var update_map_data_action = update_map_data
 
 
 func update_cell_data():

@@ -1,8 +1,10 @@
 class_name LevelMapData
 extends Resource
 
+#the datatype for storing the layout of the active level, including all cells and districts
+
 var district_data: Array[District]
-@export var cell_data: Array[Cell]
+var cell_data: Array[Cell]
 
 signal districts_updated
 
@@ -30,7 +32,7 @@ func get_overall_winning_party():
 func are_all_cells_covered():
 	var total_cells_covered: int = 0
 	for district in district_data:
-		total_cells_covered += district.included_cells.size()
+		total_cells_covered += district.included_coordinates.size()
 	if total_cells_covered >= cell_data.size():
 		return true
 	else:
@@ -42,17 +44,17 @@ func add_cell_to_district(district_index: int, cell_coord: Vector2i):
 	#checks to see no district already contains this cell
 	if !district_data.is_empty():
 		for district in district_data:
-			if district.included_cells.has(cell_coord):
+			if district.included_coordinates.has(cell_coord):
 				return
 	#checks to see cell is at this position
 	if !get_cell_at_coord(cell_coord):
 		return
 	
 	if district_index >= 0: #adds to correct district
-		district_data[district_index].included_cells.append(cell_coord)
+		district_data[district_index].included_coordinates.append(cell_coord)
 	else: 
 		var new_district = District.new()
-		new_district.included_cells.append(cell_coord)
+		new_district.included_coordinates.append(cell_coord)
 		district_data.append(new_district)
 	if !district_data[district_index].is_contigous():
 		break_district_into_contigous_islands(district_data[district_index])
@@ -63,8 +65,8 @@ func add_cell_to_district(district_index: int, cell_coord: Vector2i):
 func get_district_index_at_coord(coord: Vector2i) -> int:
 	var i = 0
 	for district in district_data:
-		for cell in district.included_cells:
-			if coord == cell:
+		for district_coord in district.included_coordinates:
+			if coord == district_coord:
 				return i
 		i += 1
 	return -1
@@ -84,11 +86,23 @@ func get_district_at_coord(coord: Vector2i) -> District:
 	return null
 
 
+#returns an array of cells that fall within the district of the spesified index
+func get_cells_in_district_of_index(district_index) -> Array[Cell]:
+	var district: District = get_district_of_index(district_index)
+	var included_cells: Array[Cell]
+	for cell in cell_data:
+		for district_coordinates: Vector2i in district.included_coordinates:
+			if cell.coordinates == district_coordinates:
+				included_cells.append(cell)
+	return included_cells
+
+
+#does what the name says idk
 func break_district_into_contigous_islands(district: District):
 	for island in district.get_contigous_islands():
 		var new_district = District.new()
 		for coord in island:
-			new_district.included_cells.append(coord)
+			new_district.included_coordinates.append(coord)
 		district_data.append(new_district)
 	district_data.erase(district)
 	_on_districts_updated()
@@ -97,10 +111,10 @@ func break_district_into_contigous_islands(district: District):
 #removes cell at coordinates from any district it may be in.
 func remove_cell_from_district(cell_coord):
 	for district in district_data:
-		for cell in district.included_cells:
+		for cell in district.included_coordinates:
 			if cell_coord == cell:
-				district.included_cells.erase(cell)
-				if district.included_cells.is_empty():
+				district.included_coordinates.erase(cell)
+				if district.included_coordinates.is_empty():
 					district_data.erase(district)
 				if !district.is_contigous():
 					break_district_into_contigous_islands(district)
@@ -112,7 +126,7 @@ func remove_cell_from_district(cell_coord):
 func find_majority_party_in_district_of_index(district_index: int) -> int:
 	#tallies votes
 	var vote_tally: Dictionary[int, int]
-	for coord in district_data[district_index].included_cells:
+	for coord in district_data[district_index].included_coordinates:
 		var cell = get_cell_at_coord(coord)
 		if cell:
 			var cell_vote = cell.party_vote
@@ -121,6 +135,14 @@ func find_majority_party_in_district_of_index(district_index: int) -> int:
 	var winner = first_past_the_post(vote_tally)
 	district_data[district_index].current_majority_party = winner
 	return winner
+
+
+func find_population_of_district_of_index(district_index: int) -> int:
+	var district_cells: Array[Cell] = get_cells_in_district_of_index(district_index)
+	var population_tally: int = 0
+	for cell in district_cells:
+		population_tally += cell.population
+	return population_tally
 
 
 #finds witch element of the dictionary has the highest value, or returns -1 if there is none
@@ -138,6 +160,7 @@ func first_past_the_post(vote_tally: Dictionary[int, int]):
 	if tied:
 		current_best_key = -1
 	return current_best_key
+
 
 #adds a new cell to the map
 func add_cell(coords, vote):

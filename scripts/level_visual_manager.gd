@@ -76,7 +76,7 @@ func refresh_districts():
 	var i = 0
 	for district in district_data:
 		level_data_manager.level_map_data.find_majority_party_in_district_of_index(i)
-		for cell_coord in district.included_cells:
+		for cell_coord in district.included_coordinates:
 			var atlas_coords: Vector2i
 			if district.valid:
 				atlas_coords = find_tile_with_peering_bits(district.get_peering_bits(cell_coord),0)

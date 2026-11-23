@@ -7,7 +7,7 @@ extends Control
 @export var rules: Array[Rule]
 
 func _ready() -> void:
-	set_rules_list([RuleEqualDistrictSize.new()])
+	pass
 
 
 func set_rules_list(new_rules: Array[Rule]):

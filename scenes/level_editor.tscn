@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dq2qww4anqi27"]
 
 [ext_resource type="Script" uid="uid://2nmhdv64rjeq" path="res://scripts/level_editor.gd" id="1_1mfi1"]
-[ext_resource type="Resource" uid="uid://bhogtp516im34" path="res://resources/levels/lvl_1.tres" id="2_nh68x"]
+[ext_resource type="Resource" uid="uid://b2r1m4rfko2p3" path="res://resources/levels/lvl_test.tres" id="2_nh68x"]
 [ext_resource type="Texture2D" uid="uid://bmvivi44dfc3" path="res://assets/numbers_tilemap.png" id="3_5u7ie"]
 [ext_resource type="TileSet" uid="uid://tysd2irhvu0m" path="res://cells_tileset.tres" id="4_nh68x"]
 
@@ -20,9 +20,9 @@ script = ExtResource("1_1mfi1")
 packed_level = ExtResource("2_nh68x")
 
 [node name="PartyVoteLayer" type="TileMapLayer" parent="." unique_id=651743984]
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAAAAAEAAAAAAAAAAAABAAEAAAABAAAAAAACAAAAAAAAAAAAAAACAAEAAAABAAAAAAAAAAIAAAAAAAAAAAABAAIAAAABAAAAAAACAAIAAAABAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAEAAAABAAAAAAABAAEAAAABAAAAAAACAAAAAAAAAAAAAAACAAEAAAABAAAAAAAAAAIAAAACAAAAAAABAAIAAAACAAAAAAACAAIAAAACAAAAAAA=")
 tile_set = SubResource("TileSet_1mfi1")
 
 [node name="CellTypeLayer" type="TileMapLayer" parent="." unique_id=490732283]
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAABAAEAAAAAAAAAAAABAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAAAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAABAAAAAAABAAEAAAABAAAAAAABAAAAAAABAAAAAAACAAEAAAACAAAAAAACAAIAAAACAAAAAAACAAAAAAACAAAAAAA=")
 tile_set = ExtResource("4_nh68x")

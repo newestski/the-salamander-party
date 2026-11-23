@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bfo3r06ptig5l" path="res://scripts/rules_list.gd" id="1_fjrmv"]
 [ext_resource type="Script" uid="uid://eurgjacwsirl" path="res://scripts/rule_base.gd" id="2_cuauc"]
 [ext_resource type="PackedScene" uid="uid://b7topxu56av5e" path="res://scenes/rules_list_text.tscn" id="2_itk3r"]
-[ext_resource type="Script" uid="uid://duvb6eknpjogk" path="res://scripts/rule_equal_district_size.gd" id="3_h4api"]
+[ext_resource type="Script" uid="uid://duvb6eknpjogk" path="res://scripts/rule_target_district_size.gd" id="3_h4api"]
 
 [sub_resource type="Resource" id="Resource_biwrg"]
 script = ExtResource("3_h4api")
