@@ -10,6 +10,14 @@ var fade_transition: FadeTransition
 func _ready() -> void:
 	main = get_tree().get_root().get_node("/root/Main")
 	fade_transition = get_tree().get_nodes_in_group("fade_transition")[0]
+	await main.ready
+	
+	#initally load main menu
+	var packed_main_menu: PackedScene = load(main_menu_path)
+	var main_menu: MainMenu = packed_main_menu.instantiate()
+	main.add_child(main_menu)
+	main_menu.title_screen.open()
+
 
 
 func unload():
@@ -32,7 +40,10 @@ func load_main_menu(menu_section: String):
 	
 	if menu_section == "level_select":
 		main_menu.level_select.open()
-		main_menu.title_screen.close()
+	elif menu_section == "title_screen":
+		main_menu.title_screen.open()
+	else:
+		printerr("Transition to main menu failed. I don't know what the fuck a '"+str(menu_section)+"' but that's not a part of the main menu. Fuck you for even asking for it.")
 
 
 func load_level(level_path: String):

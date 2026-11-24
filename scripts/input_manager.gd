@@ -18,7 +18,7 @@ func _process(_delta: float) -> void:
 		update_last_coord_clicked()
 		level_data_manager.level_map_data.remove_cell_from_district(last_coord_clicked)
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE):
-		level_data_manager
+		pass
 
 
 func _input(event) -> void:

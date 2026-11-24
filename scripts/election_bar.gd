@@ -47,7 +47,6 @@ func set_displayed_tally(tally: Dictionary[int, int]):
 	var new_goal_bar = goal_bar.duplicate()
 	h_box_container.add_child(new_goal_bar)
 	var goal_position: int = ceili((float(total_units*(parties.size()-1))/float(parties.size())))
-	print(goal_position)
 	h_box_container.move_child(new_goal_bar, -goal_position)
 	new_goal_bar.visible = true
 	

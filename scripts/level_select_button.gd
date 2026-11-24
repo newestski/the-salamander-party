@@ -9,5 +9,4 @@ func _ready() -> void:
 
 
 func _pressed() -> void:
-	print(level_path)
 	TransistionHandler.load_level(level_path)

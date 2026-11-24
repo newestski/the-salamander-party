@@ -8,7 +8,6 @@ extends Control
 
 
 func _ready():
-	open()
 	play_button.button_down.connect(_on_play)
 	quit_button.button_down.connect(_on_quit)
 

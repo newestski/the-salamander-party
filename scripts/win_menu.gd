@@ -10,7 +10,7 @@ func _ready() -> void:
 
 
 func _on_continue_pressed():
-	TransistionHandler.load_main_menu("TitleScreen")
+	TransistionHandler.load_main_menu("level_select")
 
 
 func open():
