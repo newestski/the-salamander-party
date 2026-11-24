@@ -5,6 +5,7 @@ extends PanelContainer
 @onready var play_button: Button = $MarginContainer/VBoxContainer/PlayButton
 @onready var menu_button: Button = $MarginContainer/VBoxContainer/MenuButton
 @onready var level_button: Button = $MarginContainer/VBoxContainer/LevelButton
+@onready var menu_fade: FadeTransition = %MenuFade
 
 func _ready() -> void:
 	play_button.pressed.connect(_on_play_pressed)
@@ -14,15 +15,20 @@ func _ready() -> void:
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("pause"):
-		open()
+		if get_tree().paused:
+			close()
+		else:
+			open()
 
 
 func _on_play_pressed():
+	get_tree().paused = false
 	close()
 	
 
 func _on_menu_pressed():
 	get_tree().paused = false
+	
 	TransistionHandler.load_main_menu("title_screen")
 
 
@@ -34,9 +40,11 @@ func _on_level_pressed():
 
 func open():
 	get_tree().paused = true
+	menu_fade.half_fade_out()
 	animation_player.play("menu_open")
 
 
 func close():
 	get_tree().paused = false
+	menu_fade.half_fade_in()
 	animation_player.play("menu_close")

@@ -64,12 +64,16 @@ func are_all_cells_covered():
 
 
 #adds a cell to the district of the spesfied index. if index is -1, then it puts the cell in a new district
-func add_cell_to_district(district_index: int, cell_coord: Vector2i):
-	#checks to see no district already contains this cell
+func add_cell_to_district(district_index: int, cell_coord: Vector2i, paint_over: bool = true):
+	#checks to see if district already contains this cell
 	if !district_data.is_empty():
 		for district in district_data:
 			if district.included_coordinates.has(cell_coord):
-				return
+				if paint_over == true:
+					district.included_coordinates.erase(cell_coord)
+				else:
+					return
+	
 	#checks to see cell is at this position
 	if !get_cell_at_coord(cell_coord):
 		return

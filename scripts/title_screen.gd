@@ -1,9 +1,9 @@
 class_name TitleScreen
 extends Control
 
-@onready var menu_animations: AnimationPlayer = $MenuAnimations
-@onready var play_button: Button = $VBoxContainer/PlayButton
-@onready var quit_button: Button = $VBoxContainer/QuitButton
+@onready var menu_animations: AnimationPlayer = $VBoxContainer2/MenuAnimations
+@onready var play_button: Button = $VBoxContainer2/VBoxContainer/PlayButton
+@onready var quit_button: Button = $VBoxContainer2/VBoxContainer/QuitButton
 @onready var level_select: Control = %LevelSelect
 
 

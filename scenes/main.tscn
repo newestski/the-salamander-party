@@ -1,82 +1,14 @@
 [gd_scene format=3 uid="uid://77rwdj2uavig"]
 
-[ext_resource type="Script" uid="uid://dadr8ukf2ctb3" path="res://scripts/fade_transition.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://ck8p0y3wtshpi" path="res://scenes/fade_transition.tscn" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://dlqnj7jrbl8rn" path="res://scenes/main_menu.tscn" id="2_sugp2"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7up8o"]
-bg_color = Color(0, 0, 0, 1)
-
-[sub_resource type="Animation" id="Animation_twpsu"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_lrqlo"]
-resource_name = "fade_in"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_7up8o"]
-resource_name = "fade_out"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_j5px3"]
-_data = {
-&"RESET": SubResource("Animation_twpsu"),
-&"fade_in": SubResource("Animation_lrqlo"),
-&"fade_out": SubResource("Animation_7up8o")
-}
 
 [node name="Main" type="Node" unique_id=1914939682]
 
 [node name="FadeLayer" type="CanvasLayer" parent="." unique_id=1726877745 groups=["save_on_transition"]]
 layer = 2
 
-[node name="FadeTransition" type="Panel" parent="FadeLayer" unique_id=2008875173 groups=["fade_transition"]]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_7up8o")
-script = ExtResource("1_0wfyh")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="FadeLayer/FadeTransition" unique_id=1888232922]
-libraries/ = SubResource("AnimationLibrary_j5px3")
-autoplay = &"fade_in"
-speed_scale = 5.0
+[node name="FadeTransition" parent="FadeLayer" unique_id=265122128 instance=ExtResource("1_0wfyh")]
 
 [node name="MainMenu" parent="." unique_id=1852250794 instance=ExtResource("2_sugp2")]
 process_mode = 3
