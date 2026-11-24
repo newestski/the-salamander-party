@@ -6,4 +6,5 @@
 script = ExtResource("1_d6dhd")
 name = "Slug"
 color = Color(0.27464208, 0.7962606, 0.93611956, 1)
+shading_color = Color(0.3280062, 0.5661438, 0.9286203, 1)
 metadata/_custom_type_script = "uid://365t1ehchs48"

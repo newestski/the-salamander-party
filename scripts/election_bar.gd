@@ -26,10 +26,10 @@ func set_displayed_tally(tally: Dictionary[int, int]):
 			for vote in range(vote_tally[party]):
 				total_units += 1
 				var new_unit = unit.duplicate()
-				
 				#change color
-				var style_box: StyleBox = StyleBoxFlat.new()
+				var style_box: StyleBoxFlat = theme.get_stylebox("panel", "Panel").duplicate()
 				style_box.bg_color = parties[party].color
+				style_box.border_color = parties[party].shading_color
 				new_unit.add_theme_stylebox_override("panel", style_box)
 				
 				h_box_container.add_child(new_unit)

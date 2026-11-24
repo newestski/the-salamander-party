@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_4s8wy")
-name = "Moose"
+name = "Axolotl"
 color = Color(0.889, 0.62528807, 0.85714954, 1)
+shading_color = Color(0.8663253, 0.34564215, 0.63363326, 1)
 metadata/_custom_type_script = "uid://365t1ehchs48"

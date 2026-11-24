@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://eurgjacwsirl" path="res://scripts/rule_base.gd" id="2_cuauc"]
 [ext_resource type="PackedScene" uid="uid://b7topxu56av5e" path="res://scenes/rules_list_text.tscn" id="2_itk3r"]
 [ext_resource type="Script" uid="uid://duvb6eknpjogk" path="res://scripts/rule_target_district_size.gd" id="3_h4api"]
+[ext_resource type="Theme" uid="uid://mpe01knf6jup" path="res://resources/themes/dark_theme.tres" id="4_biwrg"]
 [ext_resource type="FontFile" uid="uid://4d8y2sti04wi" path="res://assets/augiepixel.ttf" id="4_h4api"]
 
 [sub_resource type="Resource" id="Resource_biwrg"]
@@ -12,45 +13,42 @@ metadata/_custom_type_script = "uid://duvb6eknpjogk"
 
 [node name="RulesList" type="Control" unique_id=188278818]
 layout_mode = 3
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 0
-grow_vertical = 0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_fjrmv")
 rules = Array[ExtResource("2_cuauc")]([SubResource("Resource_biwrg")])
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=248031513]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -100.0
-offset_top = -23.0
-grow_horizontal = 0
-grow_vertical = 0
-pivot_offset_ratio = Vector2(1, 1)
-
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1744049926 groups=["save_on_clear"]]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("4_h4api")
-text = "Rules:"
-
-[node name="RulesListText" parent="." unique_id=1472567278 instance=ExtResource("2_itk3r")]
-visible = false
-custom_minimum_size = Vector2(300, 0)
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=748008779]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 0.0
-offset_top = 0.0
+offset_top = -51.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("4_biwrg")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=248031513]
+layout_mode = 2
+alignment = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1744049926 groups=["save_on_clear"]]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_h4api")
+text = "Rules:"
+
+[node name="RulesListText" parent="PanelContainer/VBoxContainer" unique_id=1472567278 instance=ExtResource("2_itk3r")]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("4_h4api")
+text = "vsd;kglsdag;dsakghjdsagads;lgjadsgasdlgjads;'gadsgadsgasdgasdgasdgasd"
+vertical_alignment = 2
+
+[node name="RulesListText" parent="PanelContainer" unique_id=1717586634 instance=ExtResource("2_itk3r")]
+visible = false
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("4_h4api")

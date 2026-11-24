@@ -1,8 +1,8 @@
 class_name RulesList
 extends Control
 
-@onready var v_box_container: VBoxContainer = $VBoxContainer
-@onready var text_label: RichTextLabel = $RulesListText
+@onready var v_box_container: VBoxContainer = $PanelContainer/VBoxContainer
+@onready var text_label: RichTextLabel = $PanelContainer/RulesListText
 
 @export var rules: Array[Rule]
 
