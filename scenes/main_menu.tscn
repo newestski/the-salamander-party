@@ -73,6 +73,16 @@ layout_mode = 2
 text = "2"
 level_path = "res://resources/levels/lvl_2.tres"
 
+[node name="Button2" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/HFlowContainer" unique_id=1914225123 instance=ExtResource("1_l6cm7")]
+layout_mode = 2
+text = "3"
+level_path = "res://resources/levels/lvl_3.tres"
+
+[node name="Button3" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/HFlowContainer" unique_id=365439733 instance=ExtResource("1_l6cm7")]
+layout_mode = 2
+text = "4"
+level_path = "res://resources/levels/lvl_4.tres"
+
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer" unique_id=638279665]
 layout_mode = 2
 
@@ -86,7 +96,7 @@ layout_mode = 2
 
 [node name="Button1" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/HFlowContainer2" unique_id=1963678290 instance=ExtResource("1_l6cm7")]
 layout_mode = 2
-text = "2"
+text = "test"
 level_path = "res://resources/levels/lvl_test.tres"
 
 [node name="MenuAnimations" parent="MarginContainer/LevelSelect" unique_id=1647445935 instance=ExtResource("2_bqqt6")]

@@ -153,11 +153,13 @@ func setup_camera():
 		if cell_position.y > y_max:
 			y_max = cell_position.y
 	var cell_position_average = cell_position_total/level_data_manager.level_map_data.cell_data.size()
+	#cneter camera
 	camera_2d.position = cell_position_average
-	camera_2d.limit_left = int(x_min) - 100
-	camera_2d.limit_top = int(y_min) - 100
-	camera_2d.limit_right = int(x_max) + 100
-	camera_2d.limit_bottom = int(y_max) + 100
+	#set camera limits
+	camera_2d.limit_left = int(x_min)
+	camera_2d.limit_top = int(y_min)
+	camera_2d.limit_right = int(x_max)
+	camera_2d.limit_bottom = int(y_max)
 	
 	
 	

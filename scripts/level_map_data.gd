@@ -154,7 +154,7 @@ func find_majority_party_in_district_of_index(district_index: int) -> int:
 		var cell = get_cell_at_coord(coord)
 		if cell:
 			var cell_vote = cell.party_vote
-			var new_vote_count = vote_tally.get_or_add(cell_vote, 0) + 1
+			var new_vote_count = vote_tally.get_or_add(cell_vote, 0) + cell.population
 			vote_tally.set(cell_vote, new_vote_count)
 	var winner = first_past_the_post(vote_tally)
 	district_data[district_index].current_majority_party = winner

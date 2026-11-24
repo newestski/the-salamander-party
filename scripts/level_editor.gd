@@ -21,6 +21,8 @@ func update_cell_data():
 
 
 func update_map_data():
+	cell_type_layer.clear()
+	party_vote_layer.clear()
 	for cell in packed_level.cell_data:
 		cell_type_layer.set_cell(cell.coordinates, 0, Vector2i(cell.population - 1, 0))
 		party_vote_layer.set_cell(cell.coordinates, 0, Vector2i(cell.party_vote, 0))

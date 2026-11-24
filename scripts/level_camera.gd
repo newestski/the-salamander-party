@@ -3,7 +3,8 @@ extends Camera2D
 
 @export var camera_speed: float = 600 #camera scroll speed (px/s)
 @export var zoom_step:float  = 0.1 #rate camera zooms in or out
-
+@export var max_zoom: float = 10
+@export var min_zoom: float = 2
 
 var velocity: Vector2 = Vector2(0,0)
 
@@ -14,9 +15,10 @@ func _physics_process(delta: float) -> void:
 	position += velocity * delta
 
 
-
-func zoom_on_point(point: Vector2, scale: float):
-	zoom *= Vector2(scale, scale)
+func zoom_on_point(_point: Vector2, zoom_amt: float):
+	zoom *= Vector2(zoom_amt, zoom_amt)
+	zoom = Vector2(clamp(zoom.x, min_zoom, max_zoom), clamp(zoom.x, min_zoom, max_zoom))
+	print(zoom)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -29,5 +31,3 @@ func _input(event: InputEvent) -> void:
 			if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 				var zoom_pos = get_global_mouse_position()
 				zoom_on_point(zoom_pos, 1-zoom_step)
-
-			# call the zoom function
