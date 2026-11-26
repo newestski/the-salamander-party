@@ -13,8 +13,8 @@ var party_index: int
 var party_resource: PartyResource
 var texture: DPITexture
 
-var pop_pos_list: Array[Array] = [[Vector2(8,8)],[Vector2(5,5),Vector2(10,10)]]
-var pop_size_list: Array[float] = [1, 0.65]
+var pop_pos_list: Array[Array] = [[Vector2(8,8)],[Vector2(5,5),Vector2(10,10)],[Vector2(4,10),Vector2(8,4),Vector2(12,10)]]
+var pop_size_list: Array[float] = [1, 0.65, 0.6]
 
 func _ready():
 	pass

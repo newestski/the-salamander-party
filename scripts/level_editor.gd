@@ -11,7 +11,7 @@ extends Node
 
 func update_cell_data():
 	packed_level.cell_data.clear()
-	for coords in party_vote_layer.get_used_cells():c
+	for coords in party_vote_layer.get_used_cells():
 		var new_cell = Cell.new()
 		new_cell.coordinates = coords
 		new_cell.party_vote = party_vote_layer.get_cell_atlas_coords(coords).x
