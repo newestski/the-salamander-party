@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b6m07b8soi8l4"]
+
+[ext_resource type="Script" uid="uid://dbqp26qde4pw" path="res://scripts/cell_display.gd" id="1_e33vq"]
+[ext_resource type="Script" uid="uid://dephtpcmm4s0f" path="res://scripts/cell_res.gd" id="2_e33vq"]
+[ext_resource type="Texture2D" uid="uid://dqhhvr5qgcobr" path="res://assets/slug.svg" id="3_eqhjx"]
+[ext_resource type="Script" uid="uid://dxy5angl2lped" path="res://cell_sprite_animation.gd" id="4_7bs8f"]
+[ext_resource type="Texture2D" uid="uid://b1jnc0lohqxef" path="res://assets/ant.svg" id="4_eqhjx"]
+
+[sub_resource type="Resource" id="Resource_eqhjx"]
+script = ExtResource("2_e33vq")
+party_vote = 1
+metadata/_custom_type_script = "uid://dephtpcmm4s0f"
+
+[sub_resource type="Gradient" id="Gradient_e33vq"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.7075472)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eqhjx"]
+gradient = SubResource("Gradient_e33vq")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="CellDisplay" type="Node2D" unique_id=556850720]
+script = ExtResource("1_e33vq")
+cell = SubResource("Resource_eqhjx")
+
+[node name="FrontSprite" type="Sprite2D" parent="." unique_id=770805455]
+modulate = Color(0.8876526, 0.3986069, 0.08595956, 1)
+position = Vector2(7.1919403, 4.9632134)
+scale = Vector2(0.0744877, 0.0744877)
+texture = ExtResource("3_eqhjx")
+script = ExtResource("4_7bs8f")
+
+[node name="BackSprite" type="Sprite2D" parent="FrontSprite" unique_id=1917474698]
+modulate = Color(0.8876526, 0.3986069, 0.08595956, 1)
+z_index = -1
+position = Vector2(7.16566, 3.6866665)
+texture = ExtResource("4_eqhjx")
+
+[node name="Eye" type="Sprite2D" parent="FrontSprite" unique_id=1666118341]
+position = Vector2(-33.83725, -14.189421)
+scale = Vector2(0.22473025, 0.22473025)
+texture = SubResource("GradientTexture2D_eqhjx")

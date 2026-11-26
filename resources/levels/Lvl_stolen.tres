@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://duvb6eknpjogk" path="res://scripts/rule_target_district_size.gd" id="3_xiebl"]
 [ext_resource type="Script" uid="uid://365t1ehchs48" path="res://scripts/party_res.gd" id="4_u62qn"]
 [ext_resource type="Resource" uid="uid://77pi6c7iigum" path="res://resources/parties/salamander_party.tres" id="5_8xkkw"]
-[ext_resource type="Resource" uid="uid://c3for5ku4v3fx" path="res://resources/parties/moose_party.tres" id="6_um6uw"]
+[ext_resource type="Resource" uid="uid://c3for5ku4v3fx" path="res://resources/parties/ant_party.tres" id="6_um6uw"]
 [ext_resource type="Resource" uid="uid://jgve15jfpc4c" path="res://resources/parties/slug_party.tres" id="7_tjvvc"]
 [ext_resource type="Script" uid="uid://dtg2whsctlrde" path="res://scripts/packed_level.gd" id="8_ygpgx"]
 

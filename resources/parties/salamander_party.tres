@@ -1,10 +1,13 @@
 [gd_resource type="Resource" script_class="PartyResource" format=3 uid="uid://77pi6c7iigum"]
 
 [ext_resource type="Script" uid="uid://365t1ehchs48" path="res://scripts/party_res.gd" id="1_pv7fn"]
+[ext_resource type="Texture2D" uid="uid://cf1f8xh5wnh6q" path="res://assets/salamander.svg" id="2_pyhrk"]
 
 [resource]
 script = ExtResource("1_pv7fn")
 name = "Salmander"
-color = Color(0.49411765, 0.81960785, 0.49411765, 1)
-shading_color = Color(0.22282013, 0.64376557, 0.42462543, 1)
+color = Color(1, 0.62914395, 0.24967954, 1)
+shading_color = Color(0.92168397, 0.33060232, 0, 1)
+symbol = ExtResource("2_pyhrk")
+eye_pos = Vector2(-36.674, -33.168)
 metadata/_custom_type_script = "uid://365t1ehchs48"

@@ -1,10 +1,13 @@
 class_name LevelVisualManager
 extends Node2D
 
-@onready var base_cell_layer: TileMapLayer = $CellLayer
+
+@export var camera_limit_margin: int = 100 # how many pixels past the edge of the level your camera can scroll
+
+@onready var cell_layer: Node2D = $CellLayer
 @onready var base_district_layer: TileMapLayer = $DistrictLayer
+@onready var base_cell_display: CellDisplay = $CellDisplay
 @onready var tile_set_refrence: TileMapLayer = $TileSetRefrence #STUPID WORKAROUND
-@onready var tile_set: TileSet = base_cell_layer.tile_set
 @onready var level_data_manager: LevelDataManager = %LevelDataManager
 @onready var camera_2d: Camera2D = $Camera2D
 @onready var background_layer: TileMapLayer = $BackgroundLayer
@@ -34,6 +37,7 @@ func clear_tilemap_layers():
 		if tilemap_layer.is_in_group("duplicated_tilemap_layer"):
 			tilemap_layer.queue_free()
 
+
 func create_new_tilemap_layers():
 	for party in party_list:
 		var new_district_layer: TileMapLayer = base_district_layer.duplicate()
@@ -42,13 +46,6 @@ func create_new_tilemap_layers():
 		new_district_layer.add_to_group("duplicated_tilemap_layer")
 		add_child(new_district_layer)
 		district_layers.append(new_district_layer)
-		
-		var new_cell_layer: TileMapLayer = base_cell_layer.duplicate()
-		new_cell_layer.modulate = party.color
-		new_cell_layer.clear()
-		new_cell_layer.add_to_group("duplicated_tilemap_layer")
-		add_child(new_cell_layer)
-		cell_layers.append(new_cell_layer)
 
 
 func create_background_layer():
@@ -58,15 +55,21 @@ func create_background_layer():
 
 
 func refresh_cells():
+	cell_layer.get_children().all(func():queue_free())
 	for cell in cell_data:
 		var cell_party = cell.party_vote
 		if cell_party >= 0 and cell.population >= 0:
 			if cell_party + 1 <= party_list.size():
-				cell_layers[cell_party].set_cell(cell.coordinates, 0, Vector2i(cell.population-1,0))
+				var cell_display: CellDisplay = base_cell_display.duplicate()
+				cell_layer.add_child(cell_display)
+				cell_display.visible = true
+				cell_display.global_position = cell.coordinates * 16
+				cell_display.cell = cell
+				cell_display.update()
 			else:
 				printerr("Cell at "+str(cell.coordinates)+" has a party_vote that exceeds total number of defined parties")
 		else:
-			base_cell_layer.set_cell(cell.coordinates, 0, Vector2i(0,3))
+			base_district_layer.set_cell(cell.coordinates, 0, Vector2i(0,3))
 
 
 func refresh_districts():
@@ -78,14 +81,18 @@ func refresh_districts():
 		level_data_manager.level_map_data.find_majority_party_in_district_of_index(i)
 		for cell_coord in district.included_coordinates:
 			var atlas_coords: Vector2i
+			
+			#changet outlines based on validity
 			if district.valid:
 				atlas_coords = find_tile_with_peering_bits(district.get_peering_bits(cell_coord),0)
 			else:
 				atlas_coords = find_tile_with_peering_bits(district.get_peering_bits(cell_coord),1)
+			
+			#changes color based on majority
 			if district.current_majority_party == -1:
 				base_district_layer.set_cell(cell_coord,0,atlas_coords)
 			else:
-				district_layers[district.current_majority_party].set_cell(cell_coord,0,atlas_coords)
+				district_layers[district.current_majority_party].set_cell(cell_coord, 0, atlas_coords)
 		i += 1
 
 
@@ -124,15 +131,15 @@ func get_tile_peering_bits(atlas_coordinates: Vector2i) -> int:
 
 
 func get_mapspace_coord_of_mouse() -> Vector2i:
-	return base_cell_layer.local_to_map(get_global_mouse_position())
+	return base_district_layer.local_to_map(get_global_mouse_position())
 
 
 func mapspace_to_worldspace(coord: Vector2i) -> Vector2:
-	return base_cell_layer.map_to_local(coord)
+	return base_district_layer.map_to_local(coord)
 
 
 func worldspace_to_mapspace(pos: Vector2) -> Vector2i:
-	return base_cell_layer.map_to_local(pos)
+	return base_district_layer.map_to_local(pos)
 
 
 func setup_camera():
@@ -156,10 +163,10 @@ func setup_camera():
 	#cneter camera
 	camera_2d.position = cell_position_average
 	#set camera limits
-	camera_2d.limit_left = int(x_min)
-	camera_2d.limit_top = int(y_min)
-	camera_2d.limit_right = int(x_max)
-	camera_2d.limit_bottom = int(y_max)
+	camera_2d.limit_left = int(x_min) - camera_limit_margin
+	camera_2d.limit_top = int(y_min) - camera_limit_margin
+	camera_2d.limit_right = int(x_max) + camera_limit_margin
+	camera_2d.limit_bottom = int(y_max) + camera_limit_margin
 	
 	
 	

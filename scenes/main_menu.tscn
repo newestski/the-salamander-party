@@ -55,35 +55,40 @@ grow_vertical = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/LevelSelect/ScrollContainer" unique_id=1901443232]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer" unique_id=1110765619]
-layout_mode = 2
-text = "Introduction"
-
 [node name="HFlowContainer" type="HFlowContainer" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer" unique_id=602684685]
-custom_minimum_size = Vector2(530, 0)
+custom_minimum_size = Vector2(516, 0)
 layout_mode = 2
 
-[node name="Button" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/HFlowContainer" unique_id=1093211326 instance=ExtResource("1_l6cm7")]
+[node name="Label2" type="Label" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer" unique_id=1124519176]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "easy :)"
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer" unique_id=1319136636]
+layout_mode = 2
+columns = 5
+
+[node name="Button" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/GridContainer" unique_id=1093211326 instance=ExtResource("1_l6cm7")]
 layout_mode = 2
 theme = ExtResource("4_oa1go")
 level_path = "res://resources/levels/lvl_1.tres"
 
-[node name="Button1" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/HFlowContainer" unique_id=634668542 instance=ExtResource("1_l6cm7")]
+[node name="Button1" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/GridContainer" unique_id=634668542 instance=ExtResource("1_l6cm7")]
 layout_mode = 2
 text = "2"
 level_path = "res://resources/levels/lvl_2.tres"
 
-[node name="Button2" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/HFlowContainer" unique_id=1914225123 instance=ExtResource("1_l6cm7")]
+[node name="Button2" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/GridContainer" unique_id=1914225123 instance=ExtResource("1_l6cm7")]
 layout_mode = 2
 text = "3"
 level_path = "res://resources/levels/lvl_3.tres"
 
-[node name="Button3" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/HFlowContainer" unique_id=365439733 instance=ExtResource("1_l6cm7")]
+[node name="Button3" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/GridContainer" unique_id=365439733 instance=ExtResource("1_l6cm7")]
 layout_mode = 2
 text = "4"
 level_path = "res://resources/levels/lvl_4.tres"
 
-[node name="Button4" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/HFlowContainer" unique_id=268872593 instance=ExtResource("1_l6cm7")]
+[node name="Button4" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/GridContainer" unique_id=268872593 instance=ExtResource("1_l6cm7")]
 layout_mode = 2
 text = "5
 "
@@ -91,19 +96,6 @@ level_path = "res://resources/levels/lvl_5.tres"
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer" unique_id=638279665]
 layout_mode = 2
-
-[node name="Label2" type="Label" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer" unique_id=1124519176]
-layout_mode = 2
-text = "Other
-"
-
-[node name="HFlowContainer2" type="HFlowContainer" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer" unique_id=1912827228]
-layout_mode = 2
-
-[node name="Button1" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/HFlowContainer2" unique_id=1963678290 instance=ExtResource("1_l6cm7")]
-layout_mode = 2
-text = "test"
-level_path = "res://resources/levels/lvl_test.tres"
 
 [node name="MenuAnimations" parent="MarginContainer/LevelSelect" unique_id=1647445935 instance=ExtResource("2_bqqt6")]
 

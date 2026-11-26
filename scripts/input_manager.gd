@@ -7,12 +7,15 @@ extends Node
 
 var last_district_clicked: int = -1
 var last_coord_clicked: Vector2i
+var index_offset: int = 0
 @onready var map_data = level_data_manager.level_map_data
 
 func _process(_delta: float) -> void:
+	
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		update_last_coord_clicked()
-		map_data.add_cell_to_district(last_district_clicked, last_coord_clicked, true)
+		index_offset = map_data.add_cell_to_district(last_district_clicked, last_coord_clicked, true)
+		last_district_clicked += index_offset
 		if last_district_clicked == -1:
 			last_district_clicked = map_data.get_district_index_at_coord(last_coord_clicked)
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):

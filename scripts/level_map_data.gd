@@ -63,30 +63,38 @@ func are_all_cells_covered():
 		return false
 
 
-#adds a cell to the district of the spesfied index. if index is -1, then it puts the cell in a new district
+#adds a cell to the district of the spesfied index. if index is -1, then it puts the cell in a new district. if paint over is true new cells will overide cells in other distircts
 func add_cell_to_district(district_index: int, cell_coord: Vector2i, paint_over: bool = true):
+	var offset_index: int = 0
+	
 	#checks to see if district already contains this cell
 	if !district_data.is_empty():
-		for district in district_data:
-			if district.included_coordinates.has(cell_coord):
-				if paint_over == true:
-					district.included_coordinates.erase(cell_coord)
-				else:
-					return
+		var clicked_district_index: int = get_district_index_at_coord(cell_coord) 
+		if clicked_district_index != district_index or clicked_district_index == -1:
+			if paint_over == true:
+				#removes cell and accounts for indecies shifting when a distirict is deleted (janky ik)
+				var district_data_starting_size: int = district_data.size()
+				remove_cell_from_district(cell_coord)
+				if district_data.size() != district_data_starting_size and district_index > clicked_district_index:
+					offset_index = -1
+			else: #does nothing if not paint over
+				return 0
+		else:
+			return 0
 	
 	#checks to see cell is at this position
 	if !get_cell_at_coord(cell_coord):
-		return
-	
+		return 0
 	if district_index >= 0: #adds to correct district
-		district_data[district_index].included_coordinates.append(cell_coord)
+		district_data[district_index + offset_index].included_coordinates.append(cell_coord)
 	else: 
 		var new_district = District.new()
 		new_district.included_coordinates.append(cell_coord)
 		district_data.append(new_district)
-	if !district_data[district_index].is_contigous():
-		break_district_into_contigous_islands(district_data[district_index])
+	if !district_data[district_index+offset_index].is_contigous():
+		break_district_into_contigous_islands(district_data[district_index+offset_index])
 	_on_districts_updated()
+	return offset_index
 
 
 #returns the index of the district at a spesific coordinate, or -1 if there is none
