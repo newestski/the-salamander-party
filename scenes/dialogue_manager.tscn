@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://b43qaq21r8y4a"]
+
+[ext_resource type="Script" uid="uid://drxmxiny35f2g" path="res://scripts/dialogue_manager.gd" id="1_516v5"]
+[ext_resource type="AudioStream" uid="uid://luy3vi7hc8ys" path="res://assets/dialogue_sfx.wav" id="2_61474"]
+[ext_resource type="Theme" uid="uid://kod24rq0s4u6" path="res://resources/themes/dialogue_theme.tres" id="2_smvbx"]
+[ext_resource type="Script" path="res://scripts/dialogue_sound_resource.gd" id="3_5hf3l"]
+[ext_resource type="PackedScene" uid="uid://ck8p0y3wtshpi" path="res://scenes/fade_transition.tscn" id="4_jcw1y"]
+[ext_resource type="PackedScene" uid="uid://ya5ir27w0p04" path="res://scenes/dialogue_text_label.tscn" id="5_5hf3l"]
+[ext_resource type="Theme" uid="uid://mpe01knf6jup" path="res://resources/themes/dark_theme.tres" id="5_507jh"]
+[ext_resource type="Texture2D" uid="uid://cf1f8xh5wnh6q" path="res://assets/salamander.svg" id="7_jf0e1"]
+
+[sub_resource type="Resource" id="Resource_507jh"]
+script = ExtResource("3_5hf3l")
+sound = ExtResource("2_61474")
+volume_db = -10.0
+loops = true
+random_pitch_range = 0.05
+
+[sub_resource type="Animation" id="Animation_s3xy2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vdh8g"]
+resource_name = "close"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994),
+"transitions": PackedFloat32Array(0.21763757, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 100)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_nghhh"]
+resource_name = "open"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.100000024),
+"transitions": PackedFloat32Array(0.2030631, 1),
+"update": 0,
+"values": [Vector2(0, 100), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(-0.033333335, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_516v5"]
+resource_name = "transition"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.09, 0.11, 0.2),
+"transitions": PackedFloat32Array(3.2490113, 1, 0.20306315, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(10, 0), Vector2(-10, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.09, 0.11, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8wwfb"]
+_data = {
+&"RESET": SubResource("Animation_s3xy2"),
+&"close": SubResource("Animation_vdh8g"),
+&"open": SubResource("Animation_nghhh"),
+&"transition": SubResource("Animation_516v5")
+}
+
+[node name="DialogueManager" type="Node" unique_id=1538064601]
+process_mode = 1
+script = ExtResource("1_516v5")
+text_animation_speed = 60.0
+default_dialogue_sound = SubResource("Resource_507jh")
+
+[node name="DialogueFade" parent="." unique_id=265122128 instance=ExtResource("4_jcw1y")]
+
+[node name="TextDisplay" type="Control" parent="." unique_id=107930823]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme = ExtResource("2_smvbx")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="TextDisplay" unique_id=846233433]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Control" type="Control" parent="TextDisplay/MarginContainer" unique_id=777412870]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="TextDisplay/MarginContainer/Control" unique_id=1653453273]
+visible = false
+custom_minimum_size = Vector2(560, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -50.0
+offset_right = 280.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(1, 0)
+pivot_offset_ratio = Vector2(0.5, 1)
+theme = ExtResource("5_507jh")
+
+[node name="PlainContent" type="MarginContainer" parent="TextDisplay/MarginContainer/Control/PanelContainer" unique_id=174564686]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RichTextLabel" parent="TextDisplay/MarginContainer/Control/PanelContainer/PlainContent" unique_id=1694949101 instance=ExtResource("5_5hf3l")]
+layout_mode = 2
+
+[node name="TalkSpriteContent" type="MarginContainer" parent="TextDisplay/MarginContainer/Control/PanelContainer" unique_id=772914608]
+visible = false
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TextDisplay/MarginContainer/Control/PanelContainer/TalkSpriteContent" unique_id=1637518957]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="TextDisplay/MarginContainer/Control/PanelContainer/TalkSpriteContent/HBoxContainer" unique_id=1131645361]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+texture = ExtResource("7_jf0e1")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="RichTextLabel" parent="TextDisplay/MarginContainer/Control/PanelContainer/TalkSpriteContent/HBoxContainer" unique_id=1133239379 instance=ExtResource("5_5hf3l")]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="ChoicerContent" type="MarginContainer" parent="TextDisplay/MarginContainer/Control/PanelContainer" unique_id=1294106495]
+visible = false
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TextDisplay/MarginContainer/Control/PanelContainer/ChoicerContent" unique_id=1284841604]
+layout_mode = 2
+
+[node name="RichTextLabel" parent="TextDisplay/MarginContainer/Control/PanelContainer/ChoicerContent/VBoxContainer" unique_id=707051081 instance=ExtResource("5_5hf3l")]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TextDisplay/MarginContainer/Control/PanelContainer/ChoicerContent/VBoxContainer" unique_id=27149522]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TextDisplay" unique_id=1666445803]
+libraries/ = SubResource("AnimationLibrary_8wwfb")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="TextDisplay" unique_id=1385348818]
+
+[node name="Button" type="Button" parent="." unique_id=990111166]
+visible = false
+offset_left = 338.0
+offset_top = 577.0
+offset_right = 814.0
+offset_bottom = 626.0
+size_flags_horizontal = 3
+text = "Button"
+
+[connection signal="skipped_text_animation" from="." to="." method="_on_skipped_text_animation"]

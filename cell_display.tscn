@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dbqp26qde4pw" path="res://scripts/cell_display.gd" id="1_e33vq"]
 [ext_resource type="Script" uid="uid://dephtpcmm4s0f" path="res://scripts/cell_res.gd" id="2_e33vq"]
 [ext_resource type="Texture2D" uid="uid://dqhhvr5qgcobr" path="res://assets/slug.svg" id="3_eqhjx"]
-[ext_resource type="Script" uid="uid://dxy5angl2lped" path="res://cell_sprite_animation.gd" id="4_7bs8f"]
+[ext_resource type="Script" uid="uid://dxy5angl2lped" path="res://scripts/cell_sprite_animation.gd" id="4_7bs8f"]
 
 [sub_resource type="Resource" id="Resource_eqhjx"]
 script = ExtResource("2_e33vq")

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bm3hdxd5c5k1d"]
+
+[ext_resource type="Script" uid="uid://ddtr6l6dkp7jx" path="res://test.gd" id="1_6uqi0"]
+[ext_resource type="Resource" uid="uid://djdn00468inta" path="res://resources/dialogue/test_dialogue.tres" id="2_ppyta"]
+[ext_resource type="PackedScene" uid="uid://b43qaq21r8y4a" path="res://scenes/dialogue_manager.tscn" id="3_ykrsh"]
+[ext_resource type="PackedScene" uid="uid://ck8p0y3wtshpi" path="res://scenes/fade_transition.tscn" id="4_ppyta"]
+
+[node name="Main" type="Node" unique_id=1840886999]
+script = ExtResource("1_6uqi0")
+die = ExtResource("2_ppyta")
+
+[node name="DialogueManager" parent="." unique_id=1538064601 instance=ExtResource("3_ykrsh")]
+
+[node name="FadeTransition" parent="." unique_id=265122128 instance=ExtResource("4_ppyta")]

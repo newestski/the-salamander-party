@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://f7r2nfp8qmoj" path="res://scenes/rules_list.tscn" id="9_3cmfn"]
 [ext_resource type="PackedScene" uid="uid://qojx3b46ya7w" path="res://scenes/win_menu.tscn" id="10_hkw3d"]
 [ext_resource type="PackedScene" uid="uid://cgmp8sp4ld5ph" path="res://scenes/pause_menu.tscn" id="10_wr634"]
+[ext_resource type="PackedScene" uid="uid://b43qaq21r8y4a" path="res://scenes/dialogue_manager.tscn" id="12_84ip8"]
 [ext_resource type="PackedScene" uid="uid://ck8p0y3wtshpi" path="res://scenes/fade_transition.tscn" id="12_yiued"]
 
 [node name="MainLevelManager" type="Node" unique_id=245710698]
@@ -102,6 +103,8 @@ custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
+
+[node name="DialogueManager" parent="LevelUI" unique_id=1538064601 instance=ExtResource("12_84ip8")]
 
 [node name="MenuFade" parent="LevelUI" unique_id=265122128 instance=ExtResource("12_yiued")]
 unique_name_in_owner = true

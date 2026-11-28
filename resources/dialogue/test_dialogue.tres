@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogueFlow" format=3 uid="uid://djdn00468inta"]
+
+[ext_resource type="Script" path="res://scripts/dialogue_flow_resource.gd" id="1_71n3e"]
+[ext_resource type="Script" uid="uid://b1yien3qotmpy" path="res://scripts/text_boxes/text_box_resource.gd" id="2_yus6l"]
+[ext_resource type="Script" uid="uid://dnsbkx4nxu1hw" path="res://scripts/text_boxes/text_box_plain_resource.gd" id="3_ycaob"]
+
+[sub_resource type="Resource" id="Resource_2nhbh"]
+script = ExtResource("3_ycaob")
+text = "Test. <delay=1>
+test?"
+output_indexes = Array[int]([1])
+focus = true
+
+[sub_resource type="Resource" id="Resource_y6cjh"]
+script = ExtResource("3_ycaob")
+text = "<speed=5>[shake]test...[/shake]<delay=1> </speed>TEST!"
+output_indexes = Array[int]([2])
+focus = true
+
+[sub_resource type="Resource" id="Resource_3nid8"]
+script = ExtResource("3_ycaob")
+text = "[rainbow speed=1, freq=0.4][wave speed=1]TEST! TEST! TEST! [/wave][/rainbow]<delay=0.1>
+[rainbow speed=1, freq=0.4][wave freq=10]TEST!!! [/wave][/rainbow]"
+focus = true
+
+[resource]
+script = ExtResource("1_71n3e")
+text_data_array = Array[ExtResource("2_yus6l")]([SubResource("Resource_2nhbh"), SubResource("Resource_y6cjh"), SubResource("Resource_3nid8")])

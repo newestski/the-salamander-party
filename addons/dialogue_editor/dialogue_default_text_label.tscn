@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d4gg56yao0ro1"]
+
+[node name="TextLabel" type="RichTextLabel" unique_id=105164677]
+custom_minimum_size = Vector2(300, 100)
+bbcode_enabled = true
+text = "Text box content goes here"

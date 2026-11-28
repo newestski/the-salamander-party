@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PartyResource" format=3 uid="uid://tvhjxvubwajy"]
+
+[ext_resource type="Script" uid="uid://365t1ehchs48" path="res://scripts/party_res.gd" id="1_pb68s"]
+[ext_resource type="Texture2D" uid="uid://bnqno55ddrukv" path="res://assets/circle.svg" id="2_pb68s"]
+
+[resource]
+script = ExtResource("1_pb68s")
+name = "Slug"
+color = Color(1, 1, 1, 1)
+shading_color = Color(0.7112561, 0.6830214, 0.69387394, 1)
+symbol = ExtResource("2_pb68s")
+eye_pos = Vector2(-33, -14)
+metadata/_custom_type_script = "uid://365t1ehchs48"

@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://2xngmn88qcrq"]
+
+[ext_resource type="PackedScene" uid="uid://ya5ir27w0p04" path="res://scenes/dialogue_text_label.tscn" id="1_x5ggg"]
+
+[node name="GraphNodeChoicer" type="GraphNode" unique_id=277460062]
+offset_right = 134.0
+offset_bottom = 109.0
+resizable = true
+title = "Choicer"
+ignore_invalid_connection_type = true
+slot/0/left_enabled = false
+slot/0/left_type = 0
+slot/0/left_color = Color(1, 1, 1, 1)
+slot/0/left_icon = null
+slot/0/right_enabled = false
+slot/0/right_type = 0
+slot/0/right_color = Color(1, 1, 1, 1)
+slot/0/right_icon = null
+slot/0/draw_stylebox = true
+slot/1/left_enabled = true
+slot/1/left_type = 0
+slot/1/left_color = Color(1, 1, 1, 1)
+slot/1/left_icon = null
+slot/1/right_enabled = false
+slot/1/right_type = 0
+slot/1/right_color = Color(1, 1, 1, 1)
+slot/1/right_icon = null
+slot/1/draw_stylebox = true
+slot/2/left_enabled = false
+slot/2/left_type = 0
+slot/2/left_color = Color(1, 1, 1, 1)
+slot/2/left_icon = null
+slot/2/right_enabled = false
+slot/2/right_type = 0
+slot/2/right_color = Color(1, 1, 1, 1)
+slot/2/right_icon = null
+slot/2/draw_stylebox = true
+slot/3/left_enabled = false
+slot/3/left_type = 0
+slot/3/left_color = Color(1, 1, 1, 1)
+slot/3/left_icon = null
+slot/3/right_enabled = true
+slot/3/right_type = 0
+slot/3/right_color = Color(1, 1, 1, 1)
+slot/3/right_icon = null
+slot/3/draw_stylebox = true
+
+[node name="TextLabel" parent="." unique_id=1694949101 instance=ExtResource("1_x5ggg")]
+clip_contents = true
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+text = "[color=red]ERROR[/color]"
+fit_content = false
+scroll_active = true
+scroll_following = true
+
+[node name="Input" type="Label" parent="." unique_id=2082616694 groups=["node_input"]]
+layout_mode = 2
+text = "Index: -1"
+
+[node name="HSeparator" type="HSeparator" parent="." unique_id=321351149]
+layout_mode = 2
+
+[node name="Output" type="Label" parent="." unique_id=1715474788 groups=["node_output"]]
+layout_mode = 2
+text = "Output"

@@ -8,6 +8,7 @@ extends Node
 @onready var rules_list_display: RulesList = %RulesList
 @onready var level_visual_manager: LevelVisualManager = %LevelVisualManager
 @onready var win_menu: WinMenu = %WinMenu
+@onready var dialogue_manager: DialogueManager = $LevelUI/DialogueManager
 
 @export var packed_level: PackedLevel
 
@@ -39,6 +40,10 @@ func setup_level():
 	
 	#rules list
 	rules_list_display.set_rules_list.call_deferred(rule_manager.rules_list)
+	
+	#dialogue
+	if packed_level.starting_dialogue:
+		dialogue_manager.display_dialogue(packed_level.starting_dialogue)
 	
 	#connect signals
 	level_data_manager.districts_updated.connect(_on_districts_updated)

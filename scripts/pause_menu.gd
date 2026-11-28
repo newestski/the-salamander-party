@@ -24,11 +24,10 @@ func _input(_event: InputEvent) -> void:
 func _on_play_pressed():
 	get_tree().paused = false
 	close()
-	
+
 
 func _on_menu_pressed():
 	get_tree().paused = false
-	
 	TransistionHandler.load_main_menu("title_screen")
 
 
@@ -37,14 +36,15 @@ func _on_level_pressed():
 	TransistionHandler.load_main_menu("level_select")
 
 
-
 func open():
 	get_tree().paused = true
 	menu_fade.half_fade_out()
 	animation_player.play("menu_open")
+	menu_fade.half_fade_out()
 
 
 func close():
 	get_tree().paused = false
 	menu_fade.half_fade_in()
 	animation_player.play("menu_close")
+	menu_fade.half_fade_in()

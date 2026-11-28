@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://d2wgjlrstjx5y"]
+
+[node name="DialogueEditor" type="Control" unique_id=2117903405]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=715441970]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1333664698]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1988460139]
+layout_mode = 2
+text = "Add new node:"
+
+[node name="AddNodePlainButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1287093859]
+layout_mode = 2
+text = "Plain"
+
+[node name="AddNodeTalkSpriteButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=811688777]
+layout_mode = 2
+text = "Talk sprite"
+
+[node name="AddNodeChoicerButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=899159124]
+layout_mode = 2
+text = "Choicer"
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=1427618370]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1578289710]
+layout_mode = 2
+text = "File:"
+
+[node name="SaveButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1760134430]
+layout_mode = 2
+text = "Save as"
+
+[node name="LoadButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1021006908]
+layout_mode = 2
+text = "Load"
+
+[node name="NewButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=874425052]
+layout_mode = 2
+text = "New"
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/HBoxContainer" unique_id=1675624723]
+layout_mode = 2
+
+[node name="RefreshButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1272300555]
+layout_mode = 2
+text = "Refresh
+"
+
+[node name="GraphEdit" type="GraphEdit" parent="VBoxContainer" unique_id=2091525899]
+layout_mode = 2
+size_flags_vertical = 3
+right_disconnects = true
+
+[node name="SaveAsDialogue" type="FileDialog" parent="." unique_id=688112026]
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+filters = PackedStringArray("*.tres")
+
+[node name="LoadDialogue" type="FileDialog" parent="." unique_id=2054012578]
+oversampling_override = 1.0
+title = "Open a File"
+position = Vector2i(0, 36)
+file_mode = 0
+filters = PackedStringArray("*.tres")

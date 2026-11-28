@@ -6,3 +6,4 @@ extends Resource
 @export var expected_district_count: int #expected number of districts required to win (will affect election bar)
 @export var level_rules: Array[Rule] #list of level rules
 @export var cell_data: Array[Cell]
+@export var starting_dialogue: DialogueFlow

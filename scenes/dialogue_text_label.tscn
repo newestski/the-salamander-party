@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ya5ir27w0p04"]
+
+[node name="RichTextLabel" type="RichTextLabel" unique_id=1694949101]
+clip_contents = false
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text Text 
+"
+fit_content = true
+scroll_active = false
+visible_characters_behavior = 1
