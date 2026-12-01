@@ -7,3 +7,5 @@ extends Resource
 @export var level_rules: Array[Rule] #list of level rules
 @export var cell_data: Array[Cell]
 @export var starting_dialogue: DialogueFlow
+@export_file_path() var next_level_path: String
+@export var force_next_level: bool

@@ -60,3 +60,5 @@ func load_level(level_path: String):
 	var packed_level: PackedLevel = ResourceLoader.load(level_path)
 	level_manager.packed_level = packed_level
 	level_manager.setup_level()
+	
+	get_tree().paused = false

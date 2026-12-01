@@ -7,7 +7,8 @@ var district_data: Array[District]
 var cell_data: Array[Cell]
 
 signal districts_updated
-
+signal district_completly_erased
+signal district_cell_drawn
 
 #called after every change to districts
 func _on_districts_updated():
@@ -85,6 +86,10 @@ func add_cell_to_district(district_index: int, cell_coord: Vector2i, paint_over:
 	#checks to see cell is at this position
 	if !get_cell_at_coord(cell_coord):
 		return 0
+	else:
+		district_cell_drawn.emit()
+	
+	
 	if district_index >= 0: #adds to correct district
 		district_data[district_index + offset_index].included_coordinates.append(cell_coord)
 	else: 
@@ -152,6 +157,7 @@ func remove_cell_from_district(cell_coord):
 				district.included_coordinates.erase(cell)
 				if district.included_coordinates.is_empty():
 					district_data.erase(district)
+					district_completly_erased.emit()
 				if !district.is_contigous():
 					break_district_into_contigous_islands(district)
 				_on_districts_updated()

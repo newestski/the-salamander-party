@@ -13,6 +13,7 @@ extends Node
 @export var packed_level: PackedLevel
 
 signal level_win
+signal level_setup
 
 
 func _on_win():
@@ -47,7 +48,8 @@ func setup_level():
 	
 	#connect signals
 	level_data_manager.districts_updated.connect(_on_districts_updated)
-
+	
+	level_setup.emit()
 
 func _on_districts_updated(map_data: LevelMapData):
 	do_rules_update()

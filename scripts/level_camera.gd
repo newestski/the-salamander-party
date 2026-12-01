@@ -19,6 +19,7 @@ func zoom_on_point(_point: Vector2, zoom_amt: float):
 	zoom *= Vector2(zoom_amt, zoom_amt)
 	zoom = Vector2(clamp(zoom.x, min_zoom, max_zoom), clamp(zoom.x, min_zoom, max_zoom))
 
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.is_pressed():

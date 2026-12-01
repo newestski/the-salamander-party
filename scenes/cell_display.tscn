@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://b6m07b8soi8l4"]
 
-[ext_resource type="Script" uid="uid://dbqp26qde4pw" path="res://scripts/cell_display.gd" id="1_e33vq"]
-[ext_resource type="Script" uid="uid://dephtpcmm4s0f" path="res://scripts/cell_res.gd" id="2_e33vq"]
-[ext_resource type="Texture2D" uid="uid://dqhhvr5qgcobr" path="res://assets/slug.svg" id="3_eqhjx"]
-[ext_resource type="Script" uid="uid://dxy5angl2lped" path="res://scripts/cell_sprite_animation.gd" id="4_7bs8f"]
+[ext_resource type="Script" uid="uid://dbqp26qde4pw" path="res://scripts/cell_display.gd" id="1_h7e67"]
+[ext_resource type="Script" uid="uid://dephtpcmm4s0f" path="res://scripts/cell_res.gd" id="2_uc83d"]
+[ext_resource type="Texture2D" uid="uid://dqhhvr5qgcobr" path="res://assets/slug.svg" id="3_t23gl"]
+[ext_resource type="Script" uid="uid://dxy5angl2lped" path="res://scripts/cell_sprite_animation.gd" id="4_jfbm5"]
 
 [sub_resource type="Resource" id="Resource_eqhjx"]
-script = ExtResource("2_e33vq")
+script = ExtResource("2_uc83d")
 party_vote = 1
 metadata/_custom_type_script = "uid://dephtpcmm4s0f"
 
@@ -21,21 +21,19 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 
 [node name="CellDisplay" type="Node2D" unique_id=556850720]
-script = ExtResource("1_e33vq")
+script = ExtResource("1_h7e67")
 cell = SubResource("Resource_eqhjx")
 
 [node name="FrontSprite" type="Sprite2D" parent="." unique_id=770805455]
-modulate = Color(0.8876526, 0.3986069, 0.08595956, 1)
 position = Vector2(7.1919403, 4.9632134)
 scale = Vector2(0.0744877, 0.0744877)
-texture = ExtResource("3_eqhjx")
-script = ExtResource("4_7bs8f")
+texture = ExtResource("3_t23gl")
+script = ExtResource("4_jfbm5")
 
 [node name="BackSprite" type="Sprite2D" parent="FrontSprite" unique_id=1917474698]
-modulate = Color(0.8876526, 0.3986069, 0.08595956, 1)
 z_index = -1
 position = Vector2(7.16566, 3.6866665)
-texture = ExtResource("3_eqhjx")
+texture = ExtResource("3_t23gl")
 
 [node name="Eye" type="Sprite2D" parent="FrontSprite" unique_id=1666118341]
 position = Vector2(-33.83725, -14.189421)

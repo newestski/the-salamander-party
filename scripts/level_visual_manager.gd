@@ -32,7 +32,7 @@ func clear_tilemap_layers():
 	for tilemap_layer in cell_layers:
 		if tilemap_layer.is_in_group("duplicated_tilemap_layer"):
 			tilemap_layer.queue_free()
-	
+		
 	for tilemap_layer in district_layers:
 		if tilemap_layer.is_in_group("duplicated_tilemap_layer"):
 			tilemap_layer.queue_free()
@@ -82,7 +82,7 @@ func refresh_districts():
 		for cell_coord in district.included_coordinates:
 			var atlas_coords: Vector2i
 			
-			#changet outlines based on validity
+			#changes outlines based on validity
 			if district.valid:
 				atlas_coords = find_tile_with_peering_bits(district.get_peering_bits(cell_coord),0)
 			else:
@@ -102,7 +102,7 @@ func find_tile_with_peering_bits(peering_bits: int, target_terrain: int) -> Vect
 		var tile_data:TileData = tile_set_refrence.get_cell_tile_data(cell_coord)
 		#generates bitfield from peering bits for the tile being compared to
 		if tile_data.terrain == target_terrain:
-			#compares tile bits to inputed bits, and returns if atlas coords of found tile if matching
+			#compares tile bits to inputed bits, and returns if atlas co"text"ords of found tile if matching
 			if get_tile_peering_bits(cell_coord) == peering_bits:
 				return cell_coord
 	#if no matching tile can be found, return deafult tile
@@ -167,7 +167,4 @@ func setup_camera():
 	camera_2d.limit_top = int(y_min) - camera_limit_margin
 	camera_2d.limit_right = int(x_max) + camera_limit_margin
 	camera_2d.limit_bottom = int(y_max) + camera_limit_margin
-	
-	
-	
-	
+	camera_2d.scale = Vector2(x_min/16, y_max/16)

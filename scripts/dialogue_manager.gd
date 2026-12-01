@@ -18,6 +18,8 @@ enum state{INACTIVE, TRANSITION, TEXT_ANIMATION, AWAITING_INPUT}
 @onready var animation_player: AnimationPlayer = $TextDisplay/AnimationPlayer
 @onready var audio_stream_player: AudioStreamPlayer = $TextDisplay/AudioStreamPlayer
 @onready var dialogue_fade: FadeTransition = $DialogueFade
+@onready var level_data_manager: LevelDataManager = %LevelDataManager
+@onready var input_manager: InputManager = %InputManager
 
 var current_state := state.INACTIVE
 var current_content: Control
@@ -29,10 +31,6 @@ var focused: bool = false
 var _skip_text_animation: bool = false
 
 
-func _physics_process(delta):
-	print(text_box.visible)
-
-
 func enter_dialogue_display():
 	text_box.visible = true
 	current_state = state.TRANSITION
@@ -41,6 +39,7 @@ func enter_dialogue_display():
 	await animation_player.current_animation_changed
 
 func exit_dialogue_display():
+	set_focus(false)
 	current_state = state.TRANSITION
 	animation_player.play("close")
 	await animation_player.current_animation_changed
@@ -74,6 +73,7 @@ func remove_animation_tags_from_string(text: String):
 	for tag in animation_tags:
 		parsed_text = parsed_text.erase(tag["position"], tag["tag_length"])
 	return parsed_text
+
 
 func animate_text(label: RichTextLabel):
 	current_state = state.TEXT_ANIMATION
@@ -137,8 +137,10 @@ func animate_text(label: RichTextLabel):
 	label.visible_characters = -1
 	_skip_text_animation = false
 
+
 func _on_skipped_text_animation() -> void:
 	_skip_text_animation = true
+
 
 func display_text_box(text_box_data: TextBoxBase):
 	text_box.visible = true
@@ -176,6 +178,8 @@ func display_text_box(text_box_data: TextBoxBase):
 					chosen_output = button.get_index()
 					dialogue_progressed.emit()
 					)
+	if text_box_data.do_tutorial_condition:
+		do_tutorial_condition(text_box_data.do_tutorial_condition)
 	current_content.visible = true
 	#do text animation
 	if text_box_data.do_text_animation == true:
@@ -194,12 +198,17 @@ func display_text_box(text_box_data: TextBoxBase):
 
 func set_focus(focus: bool):
 	if focus == true and focused == false:
+		input_manager.input_supresion = true
 		dialogue_fade.half_fade_out()
+		text_box.set_anchor_and_offset(SIDE_TOP, 0.5, -50, true)
+		text_box.set_anchor_and_offset(SIDE_BOTTOM, 0.5, 50, true)
 		focused = true
 	elif focus == false and focused == true: 
+		input_manager.input_supresion = false
 		dialogue_fade.half_fade_in()
+		text_box.set_anchor_and_offset(SIDE_TOP, 0, 20)
+		text_box.set_anchor_and_offset(SIDE_BOTTOM, 0, 120)
 		focused = false
-	current_state = state.TRANSITION
 
 
 func display_dialogue(dialogue_flow_data: DialogueFlow):
@@ -208,21 +217,28 @@ func display_dialogue(dialogue_flow_data: DialogueFlow):
 	while current_text_box_index >= 0:
 		current_text_box_data = dialogue_flow_data.text_data_array[current_text_box_index]
 		set_focus(current_text_box_data.focus)
+		current_state = state.TRANSITION
 		chosen_output = await display_text_box(current_text_box_data)
 		var next_index = current_text_box_data.output_indexes[chosen_output]
 		if next_index >= 0:
 			animation_player.play("transition")
-			
 			await animation_player.animation_finished
 			current_text_box_index = next_index
 		else:
-			set_focus(false)
 			exit_dialogue_display()
 			return
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("progress_dialogue") and !(current_text_box_data is TextBoxChoicer):
-		if current_state == state.AWAITING_INPUT:
-			dialogue_progressed.emit()
-		elif current_state == state.TEXT_ANIMATION:
-			skipped_text_animation.emit()
+			if current_state == state.AWAITING_INPUT:
+				if focused:
+					dialogue_progressed.emit()
+			elif current_state == state.TEXT_ANIMATION:
+				skipped_text_animation.emit()
+				
+
+func do_tutorial_condition(condition: int):
+	if condition == 1:
+		await level_data_manager.level_map_data.district_cell_drawn
+		await level_data_manager.level_map_data.district_completly_erased
+		dialogue_progressed.emit()

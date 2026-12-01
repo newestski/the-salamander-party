@@ -1,6 +1,8 @@
 class_name Rule
 extends Resource
 
+@export var visible: bool = true
+
 #abstract functions to be used by inhereting classes
 func get_rule_description() -> String:
 	return "Rule description"

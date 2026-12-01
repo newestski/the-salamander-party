@@ -23,9 +23,9 @@ func update():
 	#texture sprite
 	party_resource = level_visual_manager.party_list[cell.party_vote]
 	texture = party_resource.symbol
-	sprite.modulate = party_resource.color
+	sprite.self_modulate = party_resource.color
 	sprite.texture = texture
-	back_sprite.modulate = party_resource.shading_color
+	back_sprite.self_modulate = party_resource.shading_color
 	back_sprite.texture = texture
 	eye.position = party_resource.eye_pos
 	

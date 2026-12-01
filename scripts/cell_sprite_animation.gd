@@ -17,8 +17,7 @@ func blink_loop():
 	eye.visible = true
 	blink_loop()
 
-
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var mouse_pos = get_global_mouse_position()
 	var distance_to_mouse = (global_position-mouse_pos).length()
 	var scale_factor = size*(1/(distance_to_mouse+50)+0.06)

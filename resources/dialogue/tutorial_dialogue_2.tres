@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="DialogueFlow" format=3 uid="uid://cnvbg34s87qi4"]
+
+[ext_resource type="Script" path="res://scripts/dialogue_flow_resource.gd" id="1_5dghf"]
+[ext_resource type="Script" uid="uid://b1yien3qotmpy" path="res://scripts/text_boxes/text_box_resource.gd" id="2_brumt"]
+[ext_resource type="Script" uid="uid://d2j2kmljk5tbi" path="res://scripts/text_boxes/text_box_talk_sprite_resource.gd" id="3_thv3c"]
+[ext_resource type="Texture2D" uid="uid://dgi1tbm3hnta5" path="res://assets/salamander_portrait (1).svg" id="5_brumt"]
+
+[sub_resource type="Resource" id="Resource_egbk6"]
+script = ExtResource("3_thv3c")
+talk_sprite_texture = ExtResource("5_brumt")
+text = "So now that you've got the gist, here's why we're [i]really[/i] here"
+output_indexes = Array[int]([1])
+focus = true
+do_tutorial_condition = null
+
+[sub_resource type="Resource" id="Resource_5dghf"]
+script = ExtResource("3_thv3c")
+talk_sprite_texture = ExtResource("5_brumt")
+text = "You see, democracy is nice and all, but unfortunatly sometimes people vote for the wrong party (not ours)."
+output_indexes = Array[int]([2])
+focus = true
+
+[sub_resource type="Resource" id="Resource_brumt"]
+script = ExtResource("3_thv3c")
+talk_sprite_texture = ExtResource("5_brumt")
+text = "While we can't change force people to vote diffrently, we [i]can[/i] change how votes are counted."
+output_indexes = Array[int]([3])
+focus = true
+
+[sub_resource type="Resource" id="Resource_thv3c"]
+script = ExtResource("3_thv3c")
+talk_sprite_texture = ExtResource("5_brumt")
+text = "You see, this election uses the [wave]electoral college[/wave], witch means the people don't vote directly"
+output_indexes = Array[int]([4])
+focus = true
+
+[sub_resource type="Resource" id="Resource_kpyoy"]
+script = ExtResource("3_thv3c")
+talk_sprite_texture = ExtResource("5_brumt")
+text = "Instead, each district has a representitive who will vote the for the majority in their district."
+output_indexes = Array[int]([5])
+focus = true
+
+[sub_resource type="Resource" id="Resource_vgh7r"]
+script = ExtResource("3_thv3c")
+talk_sprite_texture = ExtResource("5_brumt")
+text = "That means we don't need actually need the majority of people to vote for us to win."
+output_indexes = Array[int]([6])
+focus = true
+
+[sub_resource type="Resource" id="Resource_7i47q"]
+script = ExtResource("3_thv3c")
+talk_sprite_texture = ExtResource("5_brumt")
+text = "We only need to have a majority in the majority of districts."
+output_indexes = Array[int]([7])
+focus = true
+
+[sub_resource type="Resource" id="Resource_c73qt"]
+script = ExtResource("3_thv3c")
+talk_sprite_texture = ExtResource("5_brumt")
+text = "So if we can [i]redraw the districts[/i] so that's the case, we can win."
+output_indexes = Array[int]([8])
+focus = true
+
+[sub_resource type="Resource" id="Resource_dl4ut"]
+script = ExtResource("3_thv3c")
+talk_sprite_texture = ExtResource("5_brumt")
+text = "I've colored this map with how people will vote. See if you can draw districts so the salamanders win the election."
+
+[resource]
+script = ExtResource("1_5dghf")
+text_data_array = Array[ExtResource("2_brumt")]([SubResource("Resource_egbk6"), SubResource("Resource_5dghf"), SubResource("Resource_brumt"), SubResource("Resource_thv3c"), SubResource("Resource_kpyoy"), SubResource("Resource_vgh7r"), SubResource("Resource_7i47q"), SubResource("Resource_c73qt"), SubResource("Resource_dl4ut")])

@@ -44,11 +44,9 @@ text = "Rules:"
 
 [node name="RulesListText" parent="PanelContainer/VBoxContainer" unique_id=1472567278 instance=ExtResource("2_itk3r")]
 layout_mode = 2
-theme_override_fonts/normal_font = ExtResource("4_h4api")
 text = "vsd;kglsdag;dsakghjdsagads;lgjadsgasdlgjads;'gadsgadsgasdgasdgasdgasd"
 vertical_alignment = 2
 
 [node name="RulesListText" parent="PanelContainer" unique_id=1717586634 instance=ExtResource("2_itk3r")]
 visible = false
 layout_mode = 2
-theme_override_fonts/normal_font = ExtResource("4_h4api")

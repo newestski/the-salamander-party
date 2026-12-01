@@ -1,8 +1,23 @@
 [gd_scene format=3 uid="uid://b7topxu56av5e"]
 
+[ext_resource type="Theme" uid="uid://kod24rq0s4u6" path="res://resources/themes/dialogue_theme.tres" id="1_vdxfm"]
+[ext_resource type="FontFile" uid="uid://4d8y2sti04wi" path="res://assets/augiepixel.ttf" id="2_8u6wm"]
+[ext_resource type="Script" uid="uid://sfajbe3l7ry8" path="res://scripts/rules_list_text.gd" id="3_wwsyr"]
+
+[sub_resource type="FontVariation" id="FontVariation_b533o"]
+base_font = ExtResource("2_8u6wm")
+variation_embolden = -0.25
+variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
+
 [node name="RulesListText" type="RichTextLabel" unique_id=1472567278]
 offset_left = -100.0
 offset_top = -23.0
+theme = ExtResource("1_vdxfm")
+theme_override_fonts/normal_font = ExtResource("2_8u6wm")
+theme_override_fonts/bold_font = SubResource("FontVariation_b533o")
 theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 33
+bbcode_enabled = true
 text = "Rule Text"
 fit_content = true
+script = ExtResource("3_wwsyr")

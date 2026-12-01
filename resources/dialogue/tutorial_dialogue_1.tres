@@ -3,27 +3,73 @@
 [ext_resource type="Script" path="res://scripts/dialogue_flow_resource.gd" id="1_s3s15"]
 [ext_resource type="Script" uid="uid://b1yien3qotmpy" path="res://scripts/text_boxes/text_box_resource.gd" id="2_nboxt"]
 [ext_resource type="Script" uid="uid://d2j2kmljk5tbi" path="res://scripts/text_boxes/text_box_talk_sprite_resource.gd" id="3_p5625"]
-[ext_resource type="Texture2D" uid="uid://cf1f8xh5wnh6q" path="res://assets/salamander.svg" id="4_w0oo7"]
+[ext_resource type="Texture2D" uid="uid://dgi1tbm3hnta5" path="res://assets/salamander_portrait (1).svg" id="4_s3s15"]
 
 [sub_resource type="Resource" id="Resource_v5io7"]
 script = ExtResource("3_p5625")
-talk_sprite_texture = ExtResource("4_w0oo7")
+talk_sprite_texture = ExtResource("4_s3s15")
 text = "Hello, and welcome to your first day working on our \"independent\" redistriciting comitee"
 output_indexes = Array[int]([1])
-focus = null
+focus = true
 
 [sub_resource type="Resource" id="Resource_xokv1"]
 script = ExtResource("3_p5625")
-talk_sprite_texture = ExtResource("4_w0oo7")
-text = "As you probably know, the election for the [wave]SUPREME LEADER OF THE WORLD[/wave] is coming up, and we need some "
+talk_sprite_texture = ExtResource("4_s3s15")
+text = "As you probably know, the election for the [wave]SUPREME LEADER OF THE WORLD[/wave] is coming up, and we need your help to save democracy."
 output_indexes = Array[int]([2])
-focus = null
+focus = true
 
 [sub_resource type="Resource" id="Resource_mdtot"]
 script = ExtResource("3_p5625")
-text = "You see, this election is held via electoral college, witch means the people don't actually vote directly"
-focus = null
+talk_sprite_texture = ExtResource("4_s3s15")
+text = "...by drawing electoral voting districts, of course!"
+output_indexes = Array[int]([3])
+focus = true
+
+[sub_resource type="Resource" id="Resource_s3s15"]
+script = ExtResource("3_p5625")
+talk_sprite_texture = ExtResource("4_s3s15")
+text = "Don't worry, I'll show you how"
+output_indexes = Array[int]([4])
+focus = true
+
+[sub_resource type="Resource" id="Resource_nboxt"]
+script = ExtResource("3_p5625")
+talk_sprite_texture = ExtResource("4_s3s15")
+text = "Draw a district on the map with the left mouse, and erase with the right mouse button. Try it!"
+output_indexes = Array[int]([5])
+do_tutorial_condition = 1
+
+[sub_resource type="Resource" id="Resource_p5625"]
+script = ExtResource("3_p5625")
+talk_sprite_texture = ExtResource("4_s3s15")
+text = "Good job.<d=0.5> Except not really.<d=0.5> That was incredibly easy."
+output_indexes = Array[int]([6])
+focus = true
+do_tutorial_condition = null
+
+[sub_resource type="Resource" id="Resource_w0oo7"]
+script = ExtResource("3_p5625")
+talk_sprite_texture = ExtResource("4_s3s15")
+text = "Unfortunatly, you can't just randomly draw lines on a map. Valid districts must have roughly equal populations."
+output_indexes = Array[int]([8])
+focus = true
+do_tutorial_condition = null
+
+[sub_resource type="Resource" id="Resource_qkvl0"]
+script = ExtResource("3_p5625")
+talk_sprite_texture = ExtResource("4_s3s15")
+text = "See if you can break this map into 5 equal districts of 5 population each."
+do_tutorial_condition = null
+
+[sub_resource type="Resource" id="Resource_vvqju"]
+script = ExtResource("3_p5625")
+talk_sprite_texture = ExtResource("4_s3s15")
+text = "If they didn't, people in smaller districts would have votes that are worth more, and (for[i]some[/i] reason) we can't have that!"
+output_indexes = Array[int]([7])
+focus = true
+do_tutorial_condition = null
 
 [resource]
 script = ExtResource("1_s3s15")
-text_data_array = Array[ExtResource("2_nboxt")]([SubResource("Resource_v5io7"), SubResource("Resource_xokv1"), SubResource("Resource_mdtot")])
+text_data_array = Array[ExtResource("2_nboxt")]([SubResource("Resource_v5io7"), SubResource("Resource_xokv1"), SubResource("Resource_mdtot"), SubResource("Resource_s3s15"), SubResource("Resource_nboxt"), SubResource("Resource_p5625"), SubResource("Resource_w0oo7"), SubResource("Resource_qkvl0"), SubResource("Resource_vvqju")])

@@ -100,8 +100,10 @@ text = "6
 "
 level_path = "res://resources/levels/lvl_6.tres"
 
-[node name="HSeparator" type="HSeparator" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer" unique_id=638279665]
+[node name="Button6" parent="MarginContainer/LevelSelect/ScrollContainer/VBoxContainer/GridContainer" unique_id=620208214 instance=ExtResource("1_l6cm7")]
 layout_mode = 2
+text = "tutorial"
+level_path = "res://resources/levels/tutorial_1.tres"
 
 [node name="MenuAnimations" parent="MarginContainer/LevelSelect" unique_id=1647445935 instance=ExtResource("2_bqqt6")]
 

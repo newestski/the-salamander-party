@@ -6,83 +6,89 @@
 [ext_resource type="Script" uid="uid://365t1ehchs48" path="res://scripts/party_res.gd" id="4_kayoi"]
 [ext_resource type="Resource" uid="uid://tvhjxvubwajy" path="res://resources/parties/null_party.tres" id="5_jmp4u"]
 [ext_resource type="Script" uid="uid://dtg2whsctlrde" path="res://scripts/packed_level.gd" id="7_cjriw"]
-
-[sub_resource type="Resource" id="Resource_jmp4u"]
-script = ExtResource("1_sdfe1")
-coordinates = Vector2i(1, 2)
+[ext_resource type="Resource" uid="uid://btod3w31iudkk" path="res://resources/dialogue/tutorial_dialogue_1.tres" id="7_sdfe1"]
 
 [sub_resource type="Resource" id="Resource_sdfe1"]
 script = ExtResource("1_sdfe1")
-coordinates = Vector2i(1, 1)
+coordinates = Vector2i(1, 2)
 
 [sub_resource type="Resource" id="Resource_75btm"]
+script = ExtResource("1_sdfe1")
+coordinates = Vector2i(1, 1)
+
+[sub_resource type="Resource" id="Resource_evr7p"]
 script = ExtResource("1_sdfe1")
 coordinates = Vector2i(0, 2)
 population = 2
 
-[sub_resource type="Resource" id="Resource_evr7p"]
+[sub_resource type="Resource" id="Resource_kayoi"]
 script = ExtResource("1_sdfe1")
 coordinates = Vector2i(1, 0)
 population = 2
 
-[sub_resource type="Resource" id="Resource_kayoi"]
+[sub_resource type="Resource" id="Resource_g8esf"]
 script = ExtResource("1_sdfe1")
 coordinates = Vector2i(0, 1)
 
-[sub_resource type="Resource" id="Resource_g8esf"]
+[sub_resource type="Resource" id="Resource_q8he0"]
 script = ExtResource("1_sdfe1")
 
-[sub_resource type="Resource" id="Resource_q8he0"]
+[sub_resource type="Resource" id="Resource_cjriw"]
 script = ExtResource("1_sdfe1")
 coordinates = Vector2i(2, 0)
 population = 3
 
-[sub_resource type="Resource" id="Resource_cjriw"]
-script = ExtResource("1_sdfe1")
-coordinates = Vector2i(2, 1)
-
 [sub_resource type="Resource" id="Resource_c5emy"]
 script = ExtResource("1_sdfe1")
-coordinates = Vector2i(2, 2)
+coordinates = Vector2i(2, 1)
+population = 2
 
 [sub_resource type="Resource" id="Resource_uufy8"]
 script = ExtResource("1_sdfe1")
-coordinates = Vector2i(3, 0)
+coordinates = Vector2i(2, 2)
 
 [sub_resource type="Resource" id="Resource_qpmxb"]
 script = ExtResource("1_sdfe1")
-coordinates = Vector2i(3, 1)
+coordinates = Vector2i(3, 0)
 
 [sub_resource type="Resource" id="Resource_1vlky"]
 script = ExtResource("1_sdfe1")
-coordinates = Vector2i(3, 2)
+coordinates = Vector2i(3, 1)
+population = 2
 
 [sub_resource type="Resource" id="Resource_0jcl3"]
+script = ExtResource("1_sdfe1")
+coordinates = Vector2i(3, 2)
+population = 3
+
+[sub_resource type="Resource" id="Resource_8i254"]
 script = ExtResource("1_sdfe1")
 coordinates = Vector2i(2, -1)
 population = 2
 
-[sub_resource type="Resource" id="Resource_8i254"]
+[sub_resource type="Resource" id="Resource_kp53j"]
 script = ExtResource("1_sdfe1")
 coordinates = Vector2i(1, -1)
 
-[sub_resource type="Resource" id="Resource_kp53j"]
+[sub_resource type="Resource" id="Resource_2o2fa"]
 script = ExtResource("1_sdfe1")
 coordinates = Vector2i(0, -1)
 
-[sub_resource type="Resource" id="Resource_2o2fa"]
+[sub_resource type="Resource" id="Resource_s7fu4"]
 script = ExtResource("1_sdfe1")
 coordinates = Vector2i(3, -1)
 
 [sub_resource type="Resource" id="Resource_jehah"]
 script = ExtResource("3_evr7p")
-target_district_population = 3
 metadata/_custom_type_script = "uid://duvb6eknpjogk"
 
 [resource]
 script = ExtResource("7_cjriw")
 party_list = Array[ExtResource("4_kayoi")]([ExtResource("5_jmp4u")])
-expected_district_count = 3
+expected_district_count = 5
 level_rules = Array[ExtResource("2_75btm")]([SubResource("Resource_jehah")])
-cell_data = Array[ExtResource("1_sdfe1")]([SubResource("Resource_jmp4u"), SubResource("Resource_sdfe1"), SubResource("Resource_75btm"), SubResource("Resource_evr7p"), SubResource("Resource_kayoi"), SubResource("Resource_g8esf"), SubResource("Resource_q8he0"), SubResource("Resource_cjriw"), SubResource("Resource_c5emy"), SubResource("Resource_uufy8"), SubResource("Resource_qpmxb"), SubResource("Resource_1vlky"), SubResource("Resource_0jcl3"), SubResource("Resource_8i254"), SubResource("Resource_kp53j"), SubResource("Resource_2o2fa")])
+cell_data = Array[ExtResource("1_sdfe1")]([SubResource("Resource_sdfe1"), SubResource("Resource_75btm"), SubResource("Resource_evr7p"), SubResource("Resource_kayoi"), SubResource("Resource_g8esf"), SubResource("Resource_q8he0"), SubResource("Resource_cjriw"), SubResource("Resource_c5emy"), SubResource("Resource_uufy8"), SubResource("Resource_qpmxb"), SubResource("Resource_1vlky"), SubResource("Resource_0jcl3"), SubResource("Resource_8i254"), SubResource("Resource_kp53j"), SubResource("Resource_2o2fa"), SubResource("Resource_s7fu4")])
+starting_dialogue = ExtResource("7_sdfe1")
+next_level_path = "res://resources/levels/tutorial_2.tres"
+force_next_level = true
 metadata/_custom_type_script = "uid://dtg2whsctlrde"
