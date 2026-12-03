@@ -60,5 +60,4 @@ expected_district_count = 3
 level_rules = Array[ExtResource("2_yadsq")]([SubResource("Resource_jehah")])
 cell_data = Array[ExtResource("1_1obav")]([SubResource("Resource_44sw2"), SubResource("Resource_ngqe0"), SubResource("Resource_kko1v"), SubResource("Resource_1b81d"), SubResource("Resource_qpdey"), SubResource("Resource_tq1qg"), SubResource("Resource_h3d1w"), SubResource("Resource_qavo8"), SubResource("Resource_e1bli")])
 next_level_path = "res://resources/levels/lvl_2.tres"
-force_next_level = true
 metadata/_custom_type_script = "uid://dtg2whsctlrde"

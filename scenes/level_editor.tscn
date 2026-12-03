@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://2nmhdv64rjeq" path="res://scripts/level_editor.gd" id="1_1mfi1"]
 [ext_resource type="Resource" uid="uid://8q46nfu3cx3d" path="res://resources/levels/tutorial_2.tres" id="2_nh68x"]
-[ext_resource type="Texture2D" uid="uid://bmvivi44dfc3" path="res://assets/numbers_tilemap.png" id="3_5u7ie"]
+[ext_resource type="Texture2D" uid="uid://bmvivi44dfc3" path="res://assets/sprites/numbers_tilemap.png" id="3_5u7ie"]
 [ext_resource type="TileSet" uid="uid://tysd2irhvu0m" path="res://cells_tileset.tres" id="4_nh68x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nh68x"]

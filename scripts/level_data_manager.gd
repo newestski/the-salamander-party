@@ -1,5 +1,6 @@
 class_name LevelDataManager
 extends Node
+@onready var audio_manager: AudioManager = %AudioManager
 
 signal districts_updated
 

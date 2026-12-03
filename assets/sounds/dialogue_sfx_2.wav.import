@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dtpgi8lw4mguy"
-path="res://.godot/imported/dialogue_sfx_2.wav-8abf2573f9eec20a85cf3328aa50d2e5.sample"
+path="res://.godot/imported/dialogue_sfx_2.wav-543f713bdb481638ab25de35dfebc1af.sample"
 
 [deps]
 
-source_file="res://assets/dialogue_sfx_2.wav"
-dest_files=["res://.godot/imported/dialogue_sfx_2.wav-8abf2573f9eec20a85cf3328aa50d2e5.sample"]
+source_file="res://assets/sounds/dialogue_sfx_2.wav"
+dest_files=["res://.godot/imported/dialogue_sfx_2.wav-543f713bdb481638ab25de35dfebc1af.sample"]
 
 [params]
 

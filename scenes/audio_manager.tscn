@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bxlcsjwoi644b"]
+
+[ext_resource type="Script" uid="uid://bi514snvogw5n" path="res://scenes/audio_manager.gd" id="1_liach"]
+[ext_resource type="AudioStream" uid="uid://dhb0qeidc5rxt" path="res://assets/sounds/place.wav" id="2_3asnw"]
+[ext_resource type="AudioStream" uid="uid://btuy618fipysm" path="res://assets/sounds/erase.wav" id="3_3asnw"]
+
+[node name="AudioManager" type="Node" unique_id=1771794381]
+script = ExtResource("1_liach")
+
+[node name="PlaceSound" type="AudioStreamPlayer" parent="." unique_id=196475449]
+stream = ExtResource("2_3asnw")
+
+[node name="EraseSound" type="AudioStreamPlayer" parent="." unique_id=57410474]
+stream = ExtResource("3_3asnw")
+volume_db = -7.712

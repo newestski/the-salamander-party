@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://b43qaq21r8y4a"]
 
 [ext_resource type="Script" uid="uid://drxmxiny35f2g" path="res://scripts/dialogue_manager.gd" id="1_516v5"]
-[ext_resource type="AudioStream" uid="uid://luy3vi7hc8ys" path="res://assets/dialogue_sfx.wav" id="2_61474"]
+[ext_resource type="AudioStream" uid="uid://luy3vi7hc8ys" path="res://assets/sounds/dialogue_sfx.wav" id="2_61474"]
 [ext_resource type="Theme" uid="uid://kod24rq0s4u6" path="res://resources/themes/dialogue_theme.tres" id="2_smvbx"]
 [ext_resource type="Script" path="res://scripts/dialogue_sound_resource.gd" id="3_5hf3l"]
 [ext_resource type="PackedScene" uid="uid://ck8p0y3wtshpi" path="res://scenes/fade_transition.tscn" id="4_jcw1y"]
 [ext_resource type="PackedScene" uid="uid://ya5ir27w0p04" path="res://scenes/dialogue_text_label.tscn" id="5_5hf3l"]
 [ext_resource type="Theme" uid="uid://mpe01knf6jup" path="res://resources/themes/dark_theme.tres" id="5_507jh"]
-[ext_resource type="Texture2D" uid="uid://cf1f8xh5wnh6q" path="res://assets/salamander.svg" id="7_jf0e1"]
+[ext_resource type="Texture2D" uid="uid://cf1f8xh5wnh6q" path="res://assets/sprites/salamander.svg" id="7_jf0e1"]
 [ext_resource type="FontFile" uid="uid://4d8y2sti04wi" path="res://assets/augiepixel.ttf" id="9_ercc2"]
 
 [sub_resource type="Resource" id="Resource_507jh"]
@@ -189,7 +189,7 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -280.0
-offset_top = -175.0
+offset_top = -50.0
 offset_right = 280.0
 offset_bottom = 50.0
 grow_horizontal = 2
@@ -206,19 +206,23 @@ mouse_filter = 2
 
 [node name="RichTextLabel" parent="TextDisplay/MarginContainer/Control/PanelContainer/PlainContent" unique_id=1694949101 instance=ExtResource("5_5hf3l")]
 layout_mode = 2
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 32
 
 [node name="TalkSpriteContent" type="MarginContainer" parent="TextDisplay/MarginContainer/Control/PanelContainer" unique_id=772914608]
 visible = false
 layout_mode = 2
+mouse_filter = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="TextDisplay/MarginContainer/Control/PanelContainer/TalkSpriteContent" unique_id=1637518957]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 30
 
 [node name="TextureRect" type="TextureRect" parent="TextDisplay/MarginContainer/Control/PanelContainer/TalkSpriteContent/HBoxContainer" unique_id=1131645361]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("7_jf0e1")
 expand_mode = 4
 stretch_mode = 5
@@ -226,6 +230,7 @@ stretch_mode = 5
 [node name="RichTextLabel" parent="TextDisplay/MarginContainer/Control/PanelContainer/TalkSpriteContent/HBoxContainer" unique_id=1133239379 instance=ExtResource("5_5hf3l")]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
+mouse_filter = 2
 theme_override_fonts/italics_font = SubResource("FontVariation_pfpkg")
 theme_override_font_sizes/normal_font_size = 32
 theme_override_font_sizes/bold_font_size = 32

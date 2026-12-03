@@ -9,7 +9,7 @@ var fade_transition: FadeTransition
 
 func _ready() -> void:
 	main = get_tree().get_root().get_node("/root/Main")
-	fade_transition = get_tree().get_nodes_in_group("fade_transition")[0]
+	fade_transition = get_tree().get_nodes_in_group("fade_transition").get(0)
 	await main.ready
 	
 	#initally load main menu

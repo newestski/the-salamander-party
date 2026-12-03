@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/dialogue_flow_resource.gd" id="1_s3s15"]
 [ext_resource type="Script" uid="uid://b1yien3qotmpy" path="res://scripts/text_boxes/text_box_resource.gd" id="2_nboxt"]
 [ext_resource type="Script" uid="uid://d2j2kmljk5tbi" path="res://scripts/text_boxes/text_box_talk_sprite_resource.gd" id="3_p5625"]
-[ext_resource type="Texture2D" uid="uid://dgi1tbm3hnta5" path="res://assets/salamander_portrait (1).svg" id="4_s3s15"]
+[ext_resource type="Texture2D" uid="uid://dgi1tbm3hnta5" path="res://assets/sprites/salamander_portrait (1).svg" id="4_s3s15"]
 
 [sub_resource type="Resource" id="Resource_v5io7"]
 script = ExtResource("3_p5625")

@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://dquwi3atiktci"]
 
 [ext_resource type="Script" uid="uid://c507cmhbcj6a5" path="res://scripts/level_visual_manager.gd" id="1_4xbn2"]
-[ext_resource type="Texture2D" uid="uid://cerqxdmp8lyw3" path="res://assets/background_tilemap.png" id="2_8y71t"]
-[ext_resource type="Texture2D" uid="uid://064grq58iifw" path="res://assets/tilemap.png" id="2_d1akc"]
+[ext_resource type="Texture2D" uid="uid://cerqxdmp8lyw3" path="res://assets/sprites/background_tilemap.png" id="2_8y71t"]
+[ext_resource type="Texture2D" uid="uid://064grq58iifw" path="res://assets/sprites/tilemap.png" id="2_d1akc"]
 [ext_resource type="Script" uid="uid://cdg5k7yiay4yn" path="res://scripts/level_camera.gd" id="5_f8d66"]
 [ext_resource type="PackedScene" uid="uid://gqu7y8uahjcb" path="res://scenes/background_scroll.tscn" id="5_hl68g"]
 [ext_resource type="PackedScene" uid="uid://b6m07b8soi8l4" path="res://scenes/cell_display.tscn" id="6_f8d66"]

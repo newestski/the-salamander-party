@@ -137,7 +137,6 @@ func get_cells_in_district_of_index(district_index) -> Array[Cell]:
 				included_cells.append(cell)
 	return included_cells
 
-
 #does what the name says idk
 func break_district_into_contigous_islands(district: District):
 	for island in district.get_contigous_islands():

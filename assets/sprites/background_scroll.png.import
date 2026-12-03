@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmvivi44dfc3"
-path="res://.godot/imported/numbers_tilemap.png-45a85736abe3e19d180cc276e7ac85c4.ctex"
+uid="uid://daw6vqi7qwkqk"
+path="res://.godot/imported/background_scroll.png-125c64bc9b143ff10b0e170eb589c62a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/numbers_tilemap.png"
-dest_files=["res://.godot/imported/numbers_tilemap.png-45a85736abe3e19d180cc276e7ac85c4.ctex"]
+source_file="res://assets/sprites/background_scroll.png"
+dest_files=["res://.godot/imported/background_scroll.png-125c64bc9b143ff10b0e170eb589c62a.ctex"]
 
 [params]
 
