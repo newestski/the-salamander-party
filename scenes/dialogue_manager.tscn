@@ -257,6 +257,7 @@ size_flags_vertical = 3
 libraries/ = SubResource("AnimationLibrary_8wwfb")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="TextDisplay" unique_id=1385348818]
+bus = &"SoundEffects"
 
 [node name="Button" type="Button" parent="." unique_id=990111166]
 visible = false

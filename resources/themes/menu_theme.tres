@@ -5,6 +5,71 @@
 [ext_resource type="StyleBox" uid="uid://dif72hc5viito" path="res://resources/themes/style_box_button_press.tres" id="1_cu6mo"]
 [ext_resource type="StyleBox" uid="uid://dhphbnnye15tx" path="res://resources/themes/style_box_button.tres" id="2_aq7pu"]
 [ext_resource type="StyleBox" uid="uid://dmkqgy7yighb0" path="res://resources/themes/style_box_menu.tres" id="3_0jyfp"]
+[ext_resource type="StyleBox" uid="uid://bw4g76w2blk3c" path="res://resources/themes/style_box_dark.tres" id="6_wgj3i"]
+[ext_resource type="StyleBox" uid="uid://b2do85ra2wpke" path="res://resources/themes/style_box_tab.tres" id="7_7utmw"]
+[ext_resource type="StyleBox" uid="uid://y2v5rabm5brh" path="res://resources/themes/style_box_tab_hover.tres" id="7_yuhw2"]
+[ext_resource type="StyleBox" uid="uid://sjohh2eslnq0" path="res://resources/themes/style_box_tab_unselected.tres" id="9_p8vso"]
+
+[sub_resource type="Gradient" id="Gradient_yuhw2"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.73866665)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_p8vso"]
+gradient = SubResource("Gradient_yuhw2")
+width = 32
+height = 32
+fill = 2
+fill_from = Vector2(0.48290598, 0.491453)
+
+[sub_resource type="Gradient" id="Gradient_6qmnj"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.52, 0.70133334)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_iwu1e"]
+gradient = SubResource("Gradient_6qmnj")
+width = 32
+height = 32
+fill = 2
+fill_from = Vector2(0.4957265, 0.4957265)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yuhw2"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.03839712, 0.038397178, 0.03839716, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16206557, 0.1620656, 0.16206554, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.3647059)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p8vso"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7, 0.7, 0.7, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0)
+shadow_size = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_wgj3i"]
+color = Color(0.69803923, 0.69803923, 0.69803923, 1)
+thickness = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k8x1m"]
 content_margin_left = 4.0
@@ -32,11 +97,30 @@ expand_margin_bottom = 2.0
 [resource]
 Button/colors/font_color = Color(0, 0, 0, 1)
 Button/colors/font_hover_color = Color(0, 0, 0, 1)
-Button/font_sizes/font_size = 20
+Button/font_sizes/font_size = 32
 Button/fonts/font = ExtResource("1_0jyfp")
 Button/styles/hover = ExtResource("1_aq7pu")
 Button/styles/normal = ExtResource("2_aq7pu")
 Button/styles/pressed = ExtResource("1_cu6mo")
+CheckBox/font_sizes/font_size = 32
+CheckButton/colors/button_checked_color = Color(1, 1, 1, 1)
+CheckButton/colors/button_unchecked_color = Color(1, 1, 1, 1)
+CheckButton/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+CheckButton/colors/font_hover_color = Color(1, 1, 1, 1)
+CheckButton/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+CheckButton/colors/font_pressed_color = Color(0, 0, 0, 1)
+CheckButton/font_sizes/font_size = 32
+CheckButton/icons/checked = SubResource("GradientTexture2D_p8vso")
+CheckButton/icons/unchecked = SubResource("GradientTexture2D_iwu1e")
+CheckButton/styles/hover = ExtResource("1_cu6mo")
+CheckButton/styles/hover_pressed = ExtResource("1_aq7pu")
+CheckButton/styles/normal = SubResource("StyleBoxFlat_yuhw2")
+CheckButton/styles/pressed = SubResource("StyleBoxFlat_p8vso")
+HSeparator/styles/separator = SubResource("StyleBoxLine_wgj3i")
+HSlider/constants/center_grabber = 1
+HSlider/styles/grabber_area = ExtResource("3_0jyfp")
+HSlider/styles/grabber_area_highlight = ExtResource("3_0jyfp")
+HSlider/styles/slider = ExtResource("6_wgj3i")
 Label/colors/font_color = Color(0, 0, 0, 1)
 Label/colors/font_outline_color = Color(0, 0, 0, 1)
 Label/colors/font_shadow_color = Color(0, 0, 0, 0)
@@ -45,10 +129,18 @@ Label/constants/outline_size = 0
 Label/constants/shadow_offset_x = 1
 Label/constants/shadow_offset_y = 1
 Label/constants/shadow_outline_size = 1
-Label/font_sizes/font_size = 16
+Label/font_sizes/font_size = 32
 Label/fonts/font = ExtResource("1_0jyfp")
 Label/styles/focus = SubResource("StyleBoxFlat_k8x1m")
 Label/styles/normal = SubResource("StyleBoxEmpty_7ituo")
 Panel/styles/panel = ExtResource("3_0jyfp")
 PanelContainer/styles/panel = ExtResource("3_0jyfp")
 RichTextLabel/fonts/normal_font = ExtResource("1_0jyfp")
+TabContainer/colors/font_selected_color = Color(0, 0, 0, 1)
+TabContainer/constants/tab_separation = 5
+TabContainer/font_sizes/font_size = 32
+TabContainer/fonts/font = ExtResource("1_0jyfp")
+TabContainer/styles/panel = ExtResource("3_0jyfp")
+TabContainer/styles/tab_hovered = ExtResource("7_yuhw2")
+TabContainer/styles/tab_selected = ExtResource("7_7utmw")
+TabContainer/styles/tab_unselected = ExtResource("9_p8vso")

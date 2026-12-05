@@ -23,11 +23,12 @@ func update():
 	#texture sprite
 	party_resource = level_visual_manager.party_list[cell.party_vote]
 	texture = party_resource.symbol
-	sprite.self_modulate = party_resource.color
 	sprite.texture = texture
-	back_sprite.self_modulate = party_resource.shading_color
 	back_sprite.texture = texture
 	eye.position = party_resource.eye_pos
+	sprite.self_modulate = party_resource.get_color()
+	back_sprite.self_modulate = party_resource.get_shading_color()
+
 	
 	#copy sprite
 	for i in range(cell.population-1):

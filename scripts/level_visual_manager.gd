@@ -41,7 +41,7 @@ func clear_tilemap_layers():
 func create_new_tilemap_layers():
 	for party in party_list:
 		var new_district_layer: TileMapLayer = base_district_layer.duplicate()
-		new_district_layer.modulate = party.color
+		new_district_layer.modulate = party.get_color()
 		new_district_layer.clear()
 		new_district_layer.add_to_group("duplicated_tilemap_layer")
 		add_child(new_district_layer)

@@ -28,8 +28,8 @@ func set_displayed_tally(tally: Dictionary[int, int]):
 				var new_unit = unit.duplicate()
 				#change color
 				var style_box: StyleBoxFlat = theme.get_stylebox("panel", "Panel").duplicate()
-				style_box.bg_color = parties[party].color
-				style_box.border_color = parties[party].shading_color
+				style_box.bg_color = parties[party].get_color()
+				style_box.border_color = parties[party].get_shading_color()
 				new_unit.add_theme_stylebox_override("panel", style_box)
 				
 				h_box_container.add_child(new_unit)

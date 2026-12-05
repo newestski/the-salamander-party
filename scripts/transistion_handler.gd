@@ -19,7 +19,6 @@ func _ready() -> void:
 	main_menu.title_screen.open()
 
 
-
 func unload():
 	fade_transition.fade_out()
 	await fade_transition.animation_finished
@@ -42,6 +41,8 @@ func load_main_menu(menu_section: String):
 		main_menu.level_select.open()
 	elif menu_section == "title_screen":
 		main_menu.title_screen.open()
+	elif menu_section == "settings_menu":
+		main_menu.settings_menu.open()
 	else:
 		printerr("Transition to main menu failed. I don't know what the fuck a '"+str(menu_section)+"' but that's not a part of the main menu. Fuck you for even asking for it.")
 

@@ -5,11 +5,14 @@ extends Control
 @onready var play_button: Button = $VBoxContainer2/VBoxContainer/PlayButton
 @onready var quit_button: Button = $VBoxContainer2/VBoxContainer/QuitButton
 @onready var level_select: Control = %LevelSelect
+@onready var settings_menu: SettingsMenu = %SettingsMenu
+@onready var settings_button: Button = $VBoxContainer2/VBoxContainer/SettingsButton
 
 
 func _ready():
 	play_button.button_down.connect(_on_play)
 	quit_button.button_down.connect(_on_quit)
+	settings_button.button_down.connect(_on_settings)
 
 
 func _on_play():
@@ -20,6 +23,10 @@ func _on_play():
 func _on_quit():
 	get_tree().quit()
 
+
+func _on_settings():
+	close()
+	settings_menu.open()
 
 func open():
 	menu_animations.play("menu_open")

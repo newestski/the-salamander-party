@@ -65,7 +65,7 @@ do_tutorial_condition = null
 [sub_resource type="Resource" id="Resource_vvqju"]
 script = ExtResource("3_p5625")
 talk_sprite_texture = ExtResource("4_s3s15")
-text = "If they didn't, people in smaller districts would have votes that are worth more, and (for[i]some[/i] reason) we can't have that!"
+text = "If they didn't, people in smaller districts would have votes that are worth more, and<d=0.5> [i](for some reason)[/i]<d=0.5> we can't have that!"
 output_indexes = Array[int]([7])
 focus = true
 do_tutorial_condition = null

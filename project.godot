@@ -13,11 +13,19 @@ config_version=5
 config/name="The Salamander Party"
 run/main_scene="uid://77rwdj2uavig"
 config/features=PackedStringArray("4.6", "Forward Plus")
+boot_splash/bg_color=Color(0.03137255, 0.03137255, 0.03137255, 1)
+boot_splash/show_image=false
+boot_splash/use_filter=false
 config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://cfpouop2dy0u6"
 
 [autoload]
 
 TransistionHandler="*uid://bw1g6v8ydl0nd"
+SettingsManager="*uid://cs8li34dbacwy"
 
 [display]
 
