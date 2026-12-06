@@ -3,7 +3,7 @@ extends Control
 
 @onready var menu_animations: AnimationPlayer = $MenuAnimations
 @onready var title_screen: TitleScreen = %TitleScreen
-@onready var back_button: Button = $MarginContainer/BackButton
+@onready var back_button: Button = $VBoxContainer/HBoxContainer/BackButton
 
 
 func _ready():

@@ -33,11 +33,13 @@ func _ready():
 
 
 func _update_sound(_value_changed):
+	print(sounds_setting.value)
 	AudioServer.set_bus_volume_linear(1, sounds_setting.value)
 
 
 func _update_music(_value_changed):
-	AudioServer.set_bus_volume_linear(2, sounds_setting.value)
+	print(music_setting.value)
+	AudioServer.set_bus_volume_linear(2, music_setting.value)
 
 
 func _update_full_screen(toggled_on: bool):

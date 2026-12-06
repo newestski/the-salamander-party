@@ -12,8 +12,13 @@ signal district_cell_drawn
 
 #called after every change to districts
 func _on_districts_updated():
+	update_district_metadata()
 	districts_updated.emit()
 
+
+func update_district_metadata():
+	for i in range(district_data.size()):
+		find_majority_party_in_district_of_index(i)
 
 func find_edges():
 	var leftest_coord: int
@@ -75,6 +80,7 @@ func add_cell_to_district(district_index: int, cell_coord: Vector2i, paint_over:
 			if paint_over == true:
 				#removes cell and accounts for indecies shifting when a distirict is deleted (janky ik)
 				var district_data_starting_size: int = district_data.size()
+				print(clicked_district_index)
 				remove_cell_from_district(cell_coord)
 				if district_data.size() != district_data_starting_size and district_index > clicked_district_index:
 					offset_index = -1
@@ -121,7 +127,7 @@ func get_district_of_index(index: int) -> District:
 #returns the district at a spesific coordinate, or null if there is none
 func get_district_at_coord(coord: Vector2i) -> District:
 	for district in district_data:
-		for cell in district.included_cells:
+		for cell in district.included_coordinates:
 			if coord == cell:
 				return district
 	return null
@@ -150,6 +156,8 @@ func break_district_into_contigous_islands(district: District):
 
 #removes cell at coordinates from any district it may be in.
 func remove_cell_from_district(cell_coord):
+	if get_district_index_at_coord(cell_coord) == -1:
+		return
 	for district in district_data:
 		for cell in district.included_coordinates:
 			if cell_coord == cell:

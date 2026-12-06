@@ -13,7 +13,7 @@
 [sub_resource type="Resource" id="Resource_507jh"]
 script = ExtResource("3_5hf3l")
 sound = ExtResource("2_61474")
-volume_db = -10.0
+volume_db = -20.0
 loops = true
 random_pitch_range = 0.05
 
@@ -257,6 +257,7 @@ size_flags_vertical = 3
 libraries/ = SubResource("AnimationLibrary_8wwfb")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="TextDisplay" unique_id=1385348818]
+volume_db = -10.0
 bus = &"SoundEffects"
 
 [node name="Button" type="Button" parent="." unique_id=990111166]

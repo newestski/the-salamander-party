@@ -31,3 +31,7 @@ func _input(event: InputEvent) -> void:
 			if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 				var zoom_pos = get_global_mouse_position()
 				zoom_on_point(zoom_pos, 1-zoom_step)
+	if Input.is_action_just_pressed("camera_zoom_in"):
+		zoom_on_point(get_screen_center_position(), 1+zoom_step*5)
+	if Input.is_action_just_pressed("camera_zoom_out"):
+		zoom_on_point(get_screen_center_position(), 1-zoom_step*5)

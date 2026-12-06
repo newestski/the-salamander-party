@@ -46,7 +46,6 @@ talk_sprite_texture = ExtResource("4_s3s15")
 text = "Good job.<d=0.5> Except not really.<d=0.5> That was incredibly easy."
 output_indexes = Array[int]([6])
 focus = true
-do_tutorial_condition = null
 
 [sub_resource type="Resource" id="Resource_w0oo7"]
 script = ExtResource("3_p5625")
@@ -59,13 +58,13 @@ do_tutorial_condition = null
 [sub_resource type="Resource" id="Resource_qkvl0"]
 script = ExtResource("3_p5625")
 talk_sprite_texture = ExtResource("4_s3s15")
-text = "See if you can break this map into 5 equal districts of 5 population each."
+text = "See if you can break this map into 3 equal districts of 3 population each."
 do_tutorial_condition = null
 
 [sub_resource type="Resource" id="Resource_vvqju"]
 script = ExtResource("3_p5625")
 talk_sprite_texture = ExtResource("4_s3s15")
-text = "If they didn't, people in smaller districts would have votes that are worth more, and<d=0.5> [i](for some reason)[/i]<d=0.5> we can't have that!"
+text = "If they didn't, people in smaller districts would have votes that are worth more,<d=0.2> and that would make corruption too easy!"
 output_indexes = Array[int]([7])
 focus = true
 do_tutorial_condition = null

@@ -75,4 +75,5 @@ party_list = Array[ExtResource("4_yhoih")]([ExtResource("5_0t0rc"), ExtResource(
 expected_district_count = 3
 level_rules = Array[ExtResource("2_dfdpp")]([SubResource("Resource_hbln3")])
 cell_data = Array[ExtResource("1_qup5c")]([SubResource("Resource_cqdkd"), SubResource("Resource_nfjml"), SubResource("Resource_i6g5r"), SubResource("Resource_2wwhi"), SubResource("Resource_6pu2a"), SubResource("Resource_vhc6u"), SubResource("Resource_ykxph"), SubResource("Resource_nf7op"), SubResource("Resource_2ggv3"), SubResource("Resource_ltuw4"), SubResource("Resource_bi7xk"), SubResource("Resource_ntw5d")])
+next_level_path = "res://resources/levels/lvl_2.tres"
 metadata/_custom_type_script = "uid://dtg2whsctlrde"

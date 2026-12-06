@@ -9,96 +9,56 @@
 [ext_resource type="Resource" uid="uid://c3for5ku4v3fx" path="res://resources/parties/ant_party.tres" id="6_nkr5n"]
 [ext_resource type="Resource" uid="uid://cnvbg34s87qi4" path="res://resources/dialogue/tutorial_dialogue_2.tres" id="8_nkr5n"]
 
-[sub_resource type="Resource" id="Resource_gl8m0"]
-script = ExtResource("1_gl8m0")
-coordinates = Vector2i(1, 2)
-party_vote = 1
-
 [sub_resource type="Resource" id="Resource_nkr5n"]
 script = ExtResource("1_gl8m0")
 coordinates = Vector2i(1, 1)
+party_vote = 1
 
 [sub_resource type="Resource" id="Resource_s2xfm"]
 script = ExtResource("1_gl8m0")
-coordinates = Vector2i(0, 2)
-population = 2
+coordinates = Vector2i(1, 0)
+party_vote = 1
 
 [sub_resource type="Resource" id="Resource_1oa5d"]
 script = ExtResource("1_gl8m0")
-coordinates = Vector2i(1, 0)
+coordinates = Vector2i(2, 0)
 party_vote = 1
-population = 2
 
 [sub_resource type="Resource" id="Resource_28f7m"]
 script = ExtResource("1_gl8m0")
-coordinates = Vector2i(0, 1)
+coordinates = Vector2i(2, 1)
 party_vote = 1
 
 [sub_resource type="Resource" id="Resource_4fhpx"]
 script = ExtResource("1_gl8m0")
-party_vote = 1
 
 [sub_resource type="Resource" id="Resource_wv2ae"]
 script = ExtResource("1_gl8m0")
-coordinates = Vector2i(2, 0)
-party_vote = 1
-population = 3
+coordinates = Vector2i(0, 1)
 
 [sub_resource type="Resource" id="Resource_dlf68"]
 script = ExtResource("1_gl8m0")
-coordinates = Vector2i(2, 1)
-party_vote = 1
-population = 2
+coordinates = Vector2i(2, -1)
 
 [sub_resource type="Resource" id="Resource_2nqd6"]
 script = ExtResource("1_gl8m0")
-coordinates = Vector2i(2, 2)
+coordinates = Vector2i(1, -1)
 party_vote = 1
 
 [sub_resource type="Resource" id="Resource_ba6lb"]
 script = ExtResource("1_gl8m0")
-coordinates = Vector2i(3, 0)
-party_vote = 1
-
-[sub_resource type="Resource" id="Resource_cxxv5"]
-script = ExtResource("1_gl8m0")
-coordinates = Vector2i(3, 1)
-party_vote = 1
-population = 2
-
-[sub_resource type="Resource" id="Resource_1riph"]
-script = ExtResource("1_gl8m0")
-coordinates = Vector2i(3, 2)
-population = 3
-
-[sub_resource type="Resource" id="Resource_cp2t8"]
-script = ExtResource("1_gl8m0")
-coordinates = Vector2i(2, -1)
-population = 2
-
-[sub_resource type="Resource" id="Resource_hfnh1"]
-script = ExtResource("1_gl8m0")
-coordinates = Vector2i(1, -1)
-
-[sub_resource type="Resource" id="Resource_0p7oc"]
-script = ExtResource("1_gl8m0")
 coordinates = Vector2i(0, -1)
-party_vote = 1
-
-[sub_resource type="Resource" id="Resource_lsk83"]
-script = ExtResource("1_gl8m0")
-coordinates = Vector2i(3, -1)
-party_vote = 1
 
 [sub_resource type="Resource" id="Resource_jehah"]
 script = ExtResource("3_s2xfm")
+target_district_population = 3
 metadata/_custom_type_script = "uid://duvb6eknpjogk"
 
 [resource]
 script = ExtResource("6_4fhpx")
 party_list = Array[ExtResource("4_1oa5d")]([ExtResource("5_gl8m0"), ExtResource("6_nkr5n")])
-expected_district_count = 5
+expected_district_count = 3
 level_rules = Array[ExtResource("2_nkr5n")]([SubResource("Resource_jehah")])
-cell_data = Array[ExtResource("1_gl8m0")]([SubResource("Resource_gl8m0"), SubResource("Resource_nkr5n"), SubResource("Resource_s2xfm"), SubResource("Resource_1oa5d"), SubResource("Resource_28f7m"), SubResource("Resource_4fhpx"), SubResource("Resource_wv2ae"), SubResource("Resource_dlf68"), SubResource("Resource_2nqd6"), SubResource("Resource_ba6lb"), SubResource("Resource_cxxv5"), SubResource("Resource_1riph"), SubResource("Resource_cp2t8"), SubResource("Resource_hfnh1"), SubResource("Resource_0p7oc"), SubResource("Resource_lsk83")])
+cell_data = Array[ExtResource("1_gl8m0")]([SubResource("Resource_nkr5n"), SubResource("Resource_s2xfm"), SubResource("Resource_1oa5d"), SubResource("Resource_28f7m"), SubResource("Resource_4fhpx"), SubResource("Resource_wv2ae"), SubResource("Resource_dlf68"), SubResource("Resource_2nqd6"), SubResource("Resource_ba6lb")])
 starting_dialogue = ExtResource("8_nkr5n")
 metadata/_custom_type_script = "uid://dtg2whsctlrde"

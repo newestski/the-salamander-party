@@ -13,7 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://cgmp8sp4ld5ph" path="res://scenes/pause_menu.tscn" id="10_wr634"]
 [ext_resource type="PackedScene" uid="uid://b43qaq21r8y4a" path="res://scenes/dialogue_manager.tscn" id="12_84ip8"]
 [ext_resource type="PackedScene" uid="uid://ck8p0y3wtshpi" path="res://scenes/fade_transition.tscn" id="12_yiued"]
-[ext_resource type="PackedScene" uid="uid://bxlcsjwoi644b" path="res://scenes/audio_manager.tscn" id="14_bvqt4"]
 
 [node name="MainLevelManager" type="Node" unique_id=245710698]
 script = ExtResource("1_wr634")
@@ -109,7 +108,3 @@ mouse_filter = 2
 
 [node name="MenuFade" parent="LevelUI" unique_id=265122128 instance=ExtResource("12_yiued")]
 unique_name_in_owner = true
-
-[node name="AudioManager" parent="." unique_id=1771794381 instance=ExtResource("14_bvqt4")]
-unique_name_in_owner = true
-process_mode = 3
