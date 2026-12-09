@@ -11,6 +11,7 @@ Controls:
 * LMB to erase a district
 * WASD to adjust camera
 * Z/X to zoom in and out.
+* ESC to open the pause menu
 
 Credits:
 * Developed in godot
